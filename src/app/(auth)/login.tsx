@@ -8,11 +8,11 @@ import { useAuthSubmit } from '@/hooks/useAuthSubmit';
 import { signInWithPassword } from '@/storage/accounts';
 
 export default function LoginScreen() {
-  const { submitting, error, submit, clearError } = useAuthSubmit(signInWithPassword);
+  const { submitting, error, fieldErrors, submit, clearError } = useAuthSubmit(signInWithPassword);
 
   return (
     <AuthScreen title="Iniciar sesión" subtitle="Qué bueno verte de nuevo" showBackButton>
-      <LoginForm submitting={submitting} error={error} onSubmit={submit} onChange={clearError} />
+      <LoginForm submitting={submitting} error={error} fieldErrors={fieldErrors} onSubmit={submit} onChange={clearError} />
       <Link href={ROUTES.register} replace asChild>
         <Button label="¿No tienes cuenta? Crear cuenta" variant="secondary" disabled={submitting} />
       </Link>

@@ -1,10 +1,10 @@
-import type { Account, LoginInput, RegistrationInput, User } from '@/types/auth';
+import type { Account, LoginFieldErrors, LoginInput, RegistrationInput, User } from '@/types/auth';
 import { normalizeCompanionEmail } from '@/utils/invitations';
 
 export const MIN_PASSWORD_LENGTH = 6;
 
 export class AuthError extends Error {
-  constructor(message: string) {
+  constructor(message: string, public readonly fields: readonly (keyof LoginInput)[] = []) {
     super(message);
     this.name = 'AuthError';
   }
@@ -15,9 +15,15 @@ export function normalizeEmail(value: string): string | null {
 }
 
 export function validateLogin({ email, password }: LoginInput): string | null {
-  if (!normalizeEmail(email)) return 'Escribe un email válido.';
-  if (password.length === 0) return 'Escribe tu contraseña.';
-  return null;
+  const errors = validateLoginFields({ email, password });
+  return errors.email ?? errors.password ?? null;
+}
+
+export function validateLoginFields({ email, password }: LoginInput): LoginFieldErrors {
+  const errors: LoginFieldErrors = {};
+  if (!normalizeEmail(email)) errors.email = 'Escribe un email válido.';
+  if (password.length === 0) errors.password = 'Escribe tu contraseña.';
+  return errors;
 }
 
 export function validateRegistration(input: RegistrationInput): string | null {

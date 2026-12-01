@@ -42,12 +42,12 @@ export async function registerAccount(input: RegistrationInput): Promise<User> {
 
 export async function signInWithPassword(input: LoginInput): Promise<User> {
   const problem = validateLogin(input);
-  if (problem) throw new AuthError(problem);
+  if (problem) throw new AuthError(problem, [normalizeEmail(input.email) ? 'password' : 'email']);
 
   const email = normalizeEmail(input.email);
   const account = (await loadAccounts()).find((entry) => entry.email === email);
   if (!account || account.passwordHash !== await hashPassword(input.password, account.salt)) {
-    throw new AuthError('El email o la contraseña no son correctos.');
+    throw new AuthError('El email o la contraseña no son correctos.', ['email', 'password']);
   }
   return toUser(account);
 }

@@ -15,6 +15,8 @@ export type LoginInput = {
   password: string;
 };
 
+export type LoginFieldErrors = Partial<Record<keyof LoginInput, string>>;
+
 export type RegistrationInput = LoginInput & {
   name: string;
   confirmPassword: string;
