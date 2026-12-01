@@ -62,7 +62,6 @@ function RootNavigator() {
           <Stack.Screen name="(new-task)/set-date" options={{ title: 'Fecha límite' }} />
           <Stack.Screen name="(new-task)/set-time" options={{ title: 'Hora límite' }} />
           <Stack.Screen name="(new-task)/set-task" options={{ title: 'La tarea' }} />
-          <Stack.Screen name="(new-task)/set-proof" options={{ title: 'La evidencia' }} />
           <Stack.Screen name="(new-task)/sign" options={{ title: 'El compromiso' }} />
           <Stack.Screen name="edit-task/[id]" options={{ title: 'Editar tarea' }} />
           <Stack.Screen name="(reminders)/reminders-preview" options={{ title: 'Recordatorios' }} />

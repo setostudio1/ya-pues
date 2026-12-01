@@ -1,4 +1,5 @@
-import { Link } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -13,6 +14,7 @@ type Props = {
   status: TaskStatus;
   busy: boolean;
   disabled: boolean;
+  featured?: boolean;
   onComplete: () => void;
   onDelete: () => void;
 };
@@ -22,25 +24,24 @@ const COMPLETED_LABELS: Partial<Record<TaskStatus, string>> = {
   completedLate: 'Completada fuera de plazo',
 };
 
-export default function TaskCardActions({ taskId, taskTitle, status, busy, disabled, onComplete, onDelete }: Props) {
+export default function TaskCardActions({ taskId, taskTitle, status, busy, disabled, featured, onComplete, onDelete }: Props) {
   const [isConfirming, setIsConfirming] = useState(false);
   const isCompleted = status === 'completed' || status === 'completedLate';
-  const isOverdue = status === 'overdue';
   const removeLabel = isCompleted ? 'Quitar' : 'Eliminar';
-  const textStyle = (isCompleted || isOverdue) ? styles.darkText : styles.lightText;
 
   if (isConfirming) {
     return (
-      <View style={styles.confirm}>
-        <Text style={[styles.question, textStyle]}>¿{removeLabel} esta tarea?</Text>
+      <View style={styles.container}>
+        <Text style={[styles.question, featured ? styles.lightText : styles.darkText]}>¿{removeLabel} esta tarea?</Text>
         <View style={styles.row}>
           <Pressable accessibilityRole="button" accessibilityLabel={`Sí, ${removeLabel.toLowerCase()} ${taskTitle}`}
-            disabled={disabled} onPress={() => { setIsConfirming(false); onDelete(); }} style={styles.confirmButton}>
-            <Text style={styles.confirmText}>Sí</Text>
+            disabled={disabled} accessibilityState={{ disabled }} onPress={() => { setIsConfirming(false); onDelete(); }}
+            style={({ pressed }) => [styles.confirmButton, (pressed || disabled) && styles.dimmed]}>
+            <Text style={styles.confirmText}>Sí, {removeLabel.toLowerCase()}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel="No, mantener la tarea"
-            onPress={() => setIsConfirming(false)} style={[styles.confirmButton, styles.cancelButton]}>
-            <Text style={[styles.confirmText, styles.cancelText]}>No</Text>
+            onPress={() => setIsConfirming(false)} style={({ pressed }) => [styles.confirmButton, styles.cancelButton, pressed && styles.dimmed]}>
+            <Text style={[styles.confirmText, styles.darkText]}>Cancelar</Text>
           </Pressable>
         </View>
       </View>
@@ -48,53 +49,52 @@ export default function TaskCardActions({ taskId, taskTitle, status, busy, disab
   }
 
   return (
-    <View style={styles.row}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${removeLabel} ${taskTitle}`}
-        disabled={disabled} onPress={() => setIsConfirming(true)} style={styles.removeButton}>
-        <Text style={[styles.removeText, textStyle]}>{removeLabel}</Text>
-      </Pressable>
-      {!isCompleted && (
-        <Link href={{ pathname: ROUTES.editTask, params: { id: taskId } }} asChild>
-          <Pressable accessibilityRole="button" accessibilityLabel={`Editar ${taskTitle}`} disabled={disabled}
-            style={styles.removeButton}>
-            <Text style={[styles.removeText, textStyle]}>Editar</Text>
-          </Pressable>
-        </Link>
-      )}
-      <View style={styles.main}>
-        {isCompleted ? (
-          <Text style={[styles.completed, status === 'completedLate' && styles.completedLate]}>
-            {COMPLETED_LABELS[status]}
-          </Text>
-        ) : (
-          <Button label={busy ? 'Guardando…' : 'Completar tarea'}
-            accessibilityLabel={`Completar ${taskTitle}`} disabled={disabled}
-            accessibilityState={{ busy }} onPress={onComplete}
-            style={[styles.completeButton, isOverdue && styles.overdueButton]} />
-        )}
+    <View style={styles.actionRow}>
+      {!isCompleted && <View style={styles.mainAction}>
+        <Button label={busy ? 'Guardando…' : 'Completar'}
+          accessibilityLabel={`Completar ${taskTitle}`} disabled={disabled} variant="secondary"
+          accessibilityState={{ busy }} onPress={onComplete}
+          style={[styles.completeButton, featured && styles.featuredButton]} />
+      </View>}
+      {isCompleted && <Text style={[styles.completed, status === 'completedLate' && styles.completedLate]}>
+        {COMPLETED_LABELS[status]}
+      </Text>}
+      <View style={styles.secondaryActions}>
+        {!isCompleted && <Pressable accessibilityRole="button" accessibilityLabel={`Editar ${taskTitle}`} disabled={disabled}
+          onPress={() => router.push({ pathname: ROUTES.editTask, params: { id: taskId } })}
+          accessibilityState={{ disabled }} style={({ pressed }) => [styles.iconButton, featured && styles.featuredIconButton, (pressed || disabled) && styles.dimmed]}>
+          <Ionicons name="create-outline" size={20} color={featured ? theme.colors.card : theme.colors.primaryDark} accessible={false} />
+        </Pressable>}
+        <Pressable accessibilityRole="button" accessibilityLabel={`${removeLabel} ${taskTitle}`}
+          disabled={disabled} accessibilityState={{ disabled }} onPress={() => setIsConfirming(true)}
+          style={({ pressed }) => [styles.iconButton, featured && styles.featuredIconButton, (pressed || disabled) && styles.dimmed]}>
+          <Ionicons name={isCompleted ? 'archive-outline' : 'trash-outline'} size={20}
+            color={featured ? theme.colors.card : isCompleted ? theme.colors.textMutedStrong : theme.colors.dangerInk} accessible={false} />
+        </Pressable>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm, flexGrow: 1, flexShrink: 1 },
-  main: { flexGrow: 1, flexShrink: 1, minWidth: 0, alignItems: 'flex-end' },
-  removeButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: theme.spacing.xs },
-  removeText: { ...theme.typography.label, fontSize: theme.text.caption, textDecorationLine: 'underline' },
+  container: { gap: theme.spacing.sm },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: theme.spacing.sm },
+  actionRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: theme.spacing.sm },
+  mainAction: { flexGrow: 1, flexShrink: 1, flexBasis: 112 },
+  secondaryActions: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
+  iconButton: { width: 44, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: theme.radius.sm,
+    borderWidth: 1, borderColor: theme.colors.border, backgroundColor: theme.colors.card },
+  darkText: { color: theme.colors.textMutedStrong },
   lightText: { color: theme.colors.card },
-  darkText: { color: theme.colors.text },
-  completeButton: { alignSelf: 'flex-end', minHeight: 44, borderBottomWidth: 0,
-    backgroundColor: theme.colors.primaryDark, paddingVertical: theme.spacing.sm, paddingHorizontal: theme.spacing.md },
-  overdueButton: { backgroundColor: theme.colors.dangerInk },
-  completed: { ...theme.typography.label, color: theme.colors.successInk, fontSize: theme.text.small,
-    paddingVertical: theme.spacing.xs },
+  featuredIconButton: { backgroundColor: 'transparent', borderColor: theme.colors.card },
+  featuredButton: { backgroundColor: theme.colors.card },
+  completeButton: { minHeight: 48, paddingVertical: theme.spacing.md, paddingHorizontal: theme.spacing.md, borderRadius: theme.radius.sm },
+  completed: { ...theme.typography.label, flex: 1, color: theme.colors.successInk, fontSize: theme.text.small },
   completedLate: { color: theme.colors.dangerInk },
-  confirm: { flexGrow: 1, gap: theme.spacing.xs },
   question: { ...theme.typography.label, fontSize: theme.text.small },
-  confirmButton: { minHeight: 40, minWidth: 64, alignItems: 'center', justifyContent: 'center',
-    borderRadius: theme.radius.full, backgroundColor: theme.colors.dangerInk, paddingHorizontal: theme.spacing.md },
+  confirmButton: { minHeight: 44, alignItems: 'center', justifyContent: 'center',
+    borderRadius: theme.radius.sm, backgroundColor: theme.colors.dangerInk, paddingHorizontal: theme.spacing.md },
   cancelButton: { backgroundColor: theme.colors.card, borderWidth: 1, borderColor: theme.colors.border },
   confirmText: { ...theme.typography.label, fontSize: theme.text.small, color: theme.colors.card },
-  cancelText: { color: theme.colors.text },
+  dimmed: { opacity: 0.5 },
 });

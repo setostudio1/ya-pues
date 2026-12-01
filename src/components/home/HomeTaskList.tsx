@@ -1,14 +1,16 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState, type ReactNode } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import HomeReminders from '@/components/home/HomeReminders';
 import CalendarSyncStatus from '@/components/home/CalendarSyncStatus';
+import HomeEmptyFocus from '@/components/home/HomeEmptyFocus';
 import TaskCard from '@/components/home/TaskCard';
 import WeeklyStreak from '@/components/home/WeeklyStreak';
-import { EmptyState, ErrorState, LoadingState } from '@/components/ui/DataState';
+import { ErrorState, LoadingState } from '@/components/ui/DataState';
 import { theme } from '@/constants/theme';
 import type { Task, TaskCompletion } from '@/types/tasks';
+import { organizeHomeTasks } from '@/utils/homeTasks';
 import { calculateProgress, getTaskStatus } from '@/utils/tasks';
 
 const REFRESH_INTERVAL_MS = 60 * 1000;
@@ -33,6 +35,8 @@ export default function HomeTaskList({
   const ready = !loading && !error;
   const completedIds = new Set(completions.map((entry) => entry.taskId));
   const completionByTask = new Map(completions.map((entry) => [entry.taskId, entry]));
+  const { priority, remaining } = organizeHomeTasks(tasks, completedIds);
+  const [expanded, setExpanded] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -43,41 +47,61 @@ export default function HomeTaskList({
   return (
     <FlatList
       style={styles.list}
-      data={ready ? tasks : []}
+      data={ready && expanded ? remaining : []}
       keyExtractor={(task) => task.id}
       extraData={now}
       contentContainerStyle={styles.listContent}
+      ListHeaderComponentStyle={ready && !expanded ? styles.closedHeader : styles.expandedHeader}
+      ItemSeparatorComponent={TaskSeparator}
       ListHeaderComponent={
-        <View style={styles.section}>
+        <View style={[styles.header, ready && !expanded && styles.closedHeader]}>
           {header}
           <CalendarSyncStatus />
-          {ready && <WeeklyStreak progress={calculateProgress(allTasks, completions)} />}
-          <Text accessibilityRole="header" style={styles.heading}>Cronograma</Text>
           {loading && <LoadingState />}
           {!!error && <ErrorState message={error} onRetry={onRetry} />}
           {!!saveError && <ErrorState message={saveError} />}
+          {ready && <>
+            {priority ? <TaskCard key={priority.id} task={priority}
+                status={getTaskStatus(priority, completionByTask.get(priority.id), now)} featured
+                busy={busyId === priority.id} disabled={busyId !== null}
+                onComplete={() => onComplete(priority.id)} onDelete={() => onDelete(priority.id)} />
+                : <HomeEmptyFocus hasTasks={allTasks.length > 0} />}
+            <WeeklyStreak compact progress={calculateProgress(allTasks, completions, new Date(now))} />
+            {remaining.length > 0 && <Pressable accessibilityRole="button"
+              accessibilityLabel={`${priority ? 'Otras tareas' : 'Tareas completadas'}, ${remaining.length}`}
+              accessibilityState={{ expanded }} onPress={() => setExpanded((value) => !value)}
+              style={({ pressed }) => [styles.disclosure, pressed && styles.pressed]}>
+              <Text style={styles.sectionTitle}>{priority ? 'Otras tareas' : 'Tareas completadas'}</Text>
+              <Text style={styles.count}>{remaining.length}</Text>
+              <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={20} color={theme.colors.textMutedStrong} accessible={false} />
+            </Pressable>}
+          </>}
         </View>
       }
-      ListEmptyComponent={ready ? <EmptyState message="Todavía no tienes tareas. Crea la primera para empezar." /> : undefined}
       renderItem={({ item, index }) => (
-        <Animated.View entering={FadeInDown.delay(index * 100)}>
+        <Animated.View entering={FadeInDown.delay(Math.min(index, 3) * 60)}>
           <TaskCard task={item} status={getTaskStatus(item, completionByTask.get(item.id), now)} busy={busyId === item.id}
             disabled={busyId !== null} onComplete={() => onComplete(item.id)} onDelete={() => onDelete(item.id)} />
         </Animated.View>
       )}
-      ListFooterComponent={
-        <View style={styles.footer}>
-          {ready && <HomeReminders tasks={tasks} completedIds={completedIds} />}
-        </View>
-      }
     />
   );
 }
 
+function TaskSeparator() {
+  return <View style={styles.separator} />;
+}
+
 const styles = StyleSheet.create({
   list: { flex: 1, width: '100%', maxWidth: theme.layout.maxWidth },
-  listContent: { gap: theme.spacing.xl, flexGrow: 1, paddingBottom: theme.spacing.xl },
-  section: { gap: theme.spacing.xl, marginBottom: theme.spacing.xs },
-  heading: { ...theme.typography.heading, color: theme.colors.text, fontSize: theme.text.body, lineHeight: 24, marginTop: theme.spacing.sm },
-  footer: { gap: theme.spacing.xxl, marginTop: theme.spacing.sm },
+  listContent: { flexGrow: 1, paddingBottom: theme.spacing.xl },
+  header: { gap: theme.spacing.lg },
+  closedHeader: { flexGrow: 1, justifyContent: 'space-between' },
+  expandedHeader: { paddingBottom: theme.spacing.md },
+  disclosure: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm,
+    minHeight: 56, paddingHorizontal: theme.spacing.lg, borderTopWidth: 1, borderBottomWidth: 1, borderColor: theme.colors.border },
+  sectionTitle: { ...theme.typography.label, flex: 1, color: theme.colors.text, fontSize: theme.text.body, lineHeight: 22 },
+  count: { ...theme.typography.label, color: theme.colors.textMutedStrong, fontSize: theme.text.small },
+  pressed: { backgroundColor: theme.colors.surfaceMuted },
+  separator: { height: theme.spacing.md },
 });

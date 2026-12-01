@@ -4,7 +4,6 @@ export const directions = {
   authButtons: 'column',
   screenSections: 'column',
   homeReminderCards: 'column',
-  proofOptions: 'column',
   intensityOptions: 'row',
   datePicker: 'row',
   taskCardFooter: 'row',

@@ -23,7 +23,7 @@ Si cambiaste de versión o de rama, usa `npx expo start --clear`.
 src/
 ├── app/                 Solo pantallas (Expo Router). La carpeta define la ruta.
 │   ├── (auth)/          Acceso, inicio de sesión y registro: /start-page, /login, /register.
-│   ├── (new-task)/      Crear tarea paso a paso: /set-date, /set-time, /set-task, /set-proof, /sign.
+│   ├── (new-task)/      Crear tarea paso a paso: /set-date, /set-time, /set-task, /sign.
 │   ├── (reminders)/     Avisos 1–4 y configuración: /notification-1…4, /reminders-preview.
 │   ├── (tabs)/          Inicio, Racha y Tarea creada, con la barra inferior.
 │   ├── edit-task/[id]   Editar una tarea pendiente o vencida.
@@ -41,7 +41,7 @@ src/
 │   ├── spacing.ts       Espacios, bordes redondeados y grosores.
 │   ├── layout.ts        Ancho máximo, sombras y dirección (fila o columna) de los contenedores.
 │   ├── routes.ts        Todas las rutas de la app.
-│   ├── tasks.ts         Textos de intensidad y evidencia, meses, días y largo del título.
+│   ├── tasks.ts         Textos de intensidad, meses, días y largo del título.
 │   ├── reminders.ts     Textos, tiempos, sonidos y colores de los avisos.
 │   └── theme.ts         Junta todo lo anterior en `theme`.
 ├── context/             Estado compartido: sesión y tarea en creación.
@@ -67,7 +67,7 @@ Todas las rutas se crearon en `78dc917` (SETO Studio); después cada integrante 
 | Inicio | `/` | Lista de tareas, completar tareas y rediseño visual (`f20dcfe`, `775af3e`) | Saludo con nombre, cerrar sesión y tareas por cuenta (PR #20); tareas vencidas, eliminar y archivar |
 | Racha | `/streak` | Cálculo de progreso y pantalla de perfil (`f20dcfe`, `a836d18`) | Organización en componentes (PR #20) |
 | Set Date / Set Time / Set Task | `/set-date`, `/set-time`, `/set-task` | Vistas SetDate, SetTime, SetTask, DatePickerColumn, FillForm y SetIntensity (`f20dcfe`, `9d9efbb`) | Validaciones y conexión con el borrador (PR #20) |
-| La evidencia / Firma | `/set-proof`, `/sign` | Pantallas, guardado al firmar y bloqueo de doble guardado (`f20dcfe`) | Guardar la tarea en el primer flujo (PR #14) y avisos al firmar (PR #20) |
+| Firma | `/sign` | Pantalla, guardado al firmar y bloqueo de doble guardado (`f20dcfe`) | Guardar la tarea en el primer flujo (PR #14) y avisos al firmar (PR #20) |
 | Editar tarea | `/edit-task/[id]` | — | Pantalla EditTask y reprogramación de avisos |
 | Tarea creada | `/task-created` | Confirmación con regreso a Inicio (`78dc917`) | Animación de recompensa y NotifyCard |
 | Acceso / Login / Registro / Bienvenida | `/start-page`, `/login`, `/register`, `/welcome` | Rutas iniciales (`78dc917`) | Pantallas, cuentas y sesión (PR #18, #20) |
@@ -75,5 +75,45 @@ Todas las rutas se crearon en `78dc917` (SETO Studio); después cada integrante 
 | Avisos en la web | — | — | Banner, sonido y vibración (WebNotificationBanner) |
 | Barra inferior y botón | — | BottomNav con botón + (`515dc82`, PR #11) | Animación y háptica del botón (PR #16) |
 
-Usar la cámara queda pendiente para una siguiente versión.
+Después de «La tarea» se pasa directamente a la firma del compromiso, sin seleccionar evidencia.
 
+## Calendario del dispositivo — Issue #45
+
+En «La tarea», la descripción y «Añadir al calendario» son opcionales y no añaden un paso.
+Al activar la opción se solicita acceso al calendario y se muestran únicamente calendarios de
+eventos que permiten escritura. Se necesita acceso completo en iOS para elegir el calendario y
+actualizar o eliminar eventos; no se solicitan permisos de recordatorios del sistema.
+
+El evento usa el título y la descripción, y reserva los 30 minutos que terminan en la fecha y hora
+límite local de la tarea. No añade alarmas: los avisos de Ya Pues mantienen su flujo actual.
+La vinculación es de Ya Pues hacia el calendario; los cambios hechos directamente en la app de
+calendario no editan la tarea.
+
+Al editar una tarea se actualiza el mismo evento. También se puede cambiar de calendario o
+desactivar la opción para eliminar el evento al guardar. Al eliminar una tarea (incluidas las
+completadas que se archivan) se elimina su evento y se conserva el historial de completaciones.
+
+La tarea se guarda antes de sincronizar. Si se revocan los permisos o falla el proveedor, los
+cambios quedan pendientes, se muestra un aviso en Inicio y se puede reintentar. También se
+reintentan al iniciar sesión y al volver a la app. Las eliminaciones pendientes conservan un
+registro oculto hasta retirar el evento. Un identificador de tarea en las notas permite recuperar
+una creación interrumpida sin duplicarla. Los vínculos pertenecen al almacenamiento local de esta
+instalación y respetan el usuario de cada tarea.
+
+En web la opción aparece desactivada con una explicación; crear, editar y eliminar tareas sigue
+disponible. Para verificar permisos y eventos reales hay que probar en dispositivos Android e iOS
+con una compilación que incluya el nuevo módulo nativo. Un OTA no agrega el módulo por sí solo.
+
+Validación automatizada:
+
+```sh
+npx expo lint
+npx tsc --noEmit
+npm run test:calendar
+```
+
+Revisión en dispositivo: crear con y sin vínculo; permitir/rechazar permisos; elegir entre varios
+calendarios; editar título, descripción y plazo; cambiar de calendario; desactivar el vínculo;
+eliminar tareas pendientes y completadas; revocar permisos, editar o eliminar, volver a otorgarlos
+y reabrir la app. Confirmar que solo queda un evento por tarea y que los avisos,
+firma y racha conservan su comportamiento.

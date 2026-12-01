@@ -1,8 +1,9 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import CompanionAvatars from '@/components/home/CompanionAvatars';
 import TaskCardActions from '@/components/home/TaskCardActions';
-import { INTENSITY_LABELS, PROOF_LABELS } from '@/constants/tasks';
+import { INTENSITY_LABELS } from '@/constants/tasks';
 import { theme } from '@/constants/theme';
 import type { Task, TaskStatus } from '@/types/tasks';
 
@@ -11,50 +12,74 @@ type Props = {
   status: TaskStatus;
   busy: boolean;
   disabled: boolean;
+  featured?: boolean;
   onComplete: () => void;
   onDelete: () => void;
 };
 
-export default function TaskCard({ task, status, busy, disabled, onComplete, onDelete }: Props) {
+export default function TaskCard({ task, status, busy, disabled, featured = false, onComplete, onDelete }: Props) {
   const date = task.dueDate.split('-').reverse().join('/');
   const isCompleted = status === 'completed' || status === 'completedLate';
   const isOverdue = status === 'overdue';
-  const textStyle = (isCompleted || isOverdue) && styles.darkText;
+  const blueSurface = featured && !isCompleted;
+  const deadlineColor = blueSurface ? theme.colors.card : theme.colors.textMutedStrong;
+  const statusLabel = isCompleted ? 'Completada' : isOverdue ? 'Plazo vencido' : 'Pendiente';
 
   return (
-    <View style={styles.timelineRow}>
-      <View style={styles.timeColumn}>
-        <Text accessibilityLabel={`Hora límite ${task.dueTime}`} style={styles.time}>{task.dueTime.replace(':', '.')}</Text>
-      </View>
-      <View style={[styles.card, isCompleted && styles.completedCard, isOverdue && styles.overdueCard]}>
-        {isOverdue && <Text style={styles.overdueBadge}>Vencida</Text>}
-        <Text accessibilityRole="header" style={[styles.title, textStyle]}>{task.title}</Text>
-        <Text style={[styles.detail, textStyle]}>Límite: {date} a las {task.dueTime}</Text>
-        <Text style={[styles.detail, textStyle]}>
-          Intensidad: {INTENSITY_LABELS[task.intensity]} · Evidencia: {PROOF_LABELS[task.proofType]}
-        </Text>
-        <View style={styles.footer}>
-          <TaskCardActions taskId={task.id} taskTitle={task.title} status={status} busy={busy} disabled={disabled}
-            onComplete={onComplete} onDelete={onDelete} />
-          <CompanionAvatars companions={task.companions ?? []} />
+    <View style={[styles.card, featured && styles.featuredCard, isCompleted && styles.completedCard, isOverdue && styles.overdueCard]}>
+      <View style={styles.topRow}>
+        <View style={[styles.badge, blueSurface && styles.featuredBadge, isCompleted && styles.completedBadge, isOverdue && styles.overdueBadge]}>
+          <Ionicons name={isCompleted ? 'checkmark-circle' : isOverdue ? 'alert-circle' : 'time-outline'} size={14}
+            color={isCompleted ? theme.colors.successInk : isOverdue ? theme.colors.dangerInk : theme.colors.primaryDark} accessible={false} />
+          <Text style={[styles.badgeText, isCompleted && styles.successText, isOverdue && styles.dangerText]}>{statusLabel}</Text>
         </View>
+        <Text style={[styles.intensity, blueSurface && styles.lightText]}>Intensidad: {INTENSITY_LABELS[task.intensity]}</Text>
+      </View>
+      <Text accessibilityRole="header" style={[styles.title, featured && styles.featuredTitle, blueSurface && styles.lightText]}>{task.title}</Text>
+      <View style={[styles.deadline, blueSurface && styles.featuredDeadline]}>
+        <View style={styles.deadlineItem}>
+          <Ionicons name="calendar-outline" size={16} color={deadlineColor} accessible={false} />
+          <Text accessibilityLabel={`Fecha límite ${date}`} style={[styles.date, blueSurface && styles.lightText]}>{date}</Text>
+        </View>
+        <View style={styles.deadlineItem}>
+          <Ionicons name="time-outline" size={16} color={deadlineColor} accessible={false} />
+          <Text accessibilityLabel={`Hora límite ${task.dueTime}`} style={[styles.time, blueSurface && styles.lightText]}>{task.dueTime}</Text>
+        </View>
+      </View>
+      <View style={styles.footer}>
+        <TaskCardActions taskId={task.id} taskTitle={task.title} status={status} busy={busy} disabled={disabled}
+          featured={blueSurface} onComplete={onComplete} onDelete={onDelete} />
+        {!!task.companions?.length && <CompanionAvatars companions={task.companions} />}
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  timelineRow: { flexDirection: 'row', alignItems: 'flex-start', gap: theme.spacing.md },
-  timeColumn: { width: 58, paddingTop: theme.spacing.md },
-  time: { ...theme.typography.body, color: theme.colors.textMutedStrong, fontSize: theme.text.caption, lineHeight: 20, fontVariant: ['tabular-nums'] },
-  card: { flex: 1, minWidth: 0, backgroundColor: theme.colors.primary,
-    padding: theme.spacing.md, gap: theme.spacing.sm, borderRadius: theme.radius.md },
-  completedCard: { backgroundColor: theme.colors.mintSoft },
-  overdueCard: { backgroundColor: theme.colors.coralSoft, borderWidth: 1, borderColor: theme.colors.coral },
-  overdueBadge: { ...theme.typography.label, alignSelf: 'flex-start', color: theme.colors.dangerInk,
-    fontSize: theme.text.caption, lineHeight: 18 },
-  title: { ...theme.typography.label, color: theme.colors.card, fontSize: theme.text.small, lineHeight: 20 },
-  detail: { ...theme.typography.body, color: theme.colors.card, fontSize: theme.text.caption, lineHeight: 18 },
-  darkText: { color: theme.colors.text },
-  footer: { flexDirection: theme.directions.taskCardFooter, alignItems: 'center', flexWrap: 'wrap', gap: theme.spacing.sm },
+  card: { backgroundColor: theme.colors.card, borderWidth: 1, borderColor: theme.colors.border,
+    padding: theme.spacing.lg, gap: theme.spacing.md, borderRadius: theme.radius.lg },
+  featuredCard: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary, borderLeftColor: theme.colors.primary,
+    borderLeftWidth: 4, boxShadow: theme.effects.streakCard },
+  completedCard: { borderColor: theme.colors.mint, backgroundColor: theme.colors.card },
+  overdueCard: { borderColor: theme.colors.coral, borderLeftColor: theme.colors.coral, borderLeftWidth: 4 },
+  topRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: theme.spacing.sm },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.xs, alignSelf: 'flex-start',
+    paddingVertical: theme.spacing.xs, paddingHorizontal: theme.spacing.sm, borderRadius: theme.radius.full, backgroundColor: theme.colors.primarySoft },
+  completedBadge: { backgroundColor: theme.colors.mintSoft },
+  featuredBadge: { backgroundColor: theme.colors.accentSoft },
+  overdueBadge: { backgroundColor: theme.colors.coralSoft },
+  badgeText: { ...theme.typography.label, fontSize: theme.text.caption, color: theme.colors.primaryDark },
+  successText: { color: theme.colors.successInk },
+  dangerText: { color: theme.colors.dangerInk },
+  intensity: { ...theme.typography.body, fontSize: theme.text.caption, lineHeight: 18, color: theme.colors.textMutedStrong, flexShrink: 1 },
+  title: { ...theme.typography.title, color: theme.colors.text, fontSize: theme.text.heading, lineHeight: 26 },
+  featuredTitle: { fontSize: theme.text.subtitle, lineHeight: 30 },
+  deadline: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: theme.spacing.lg, rowGap: theme.spacing.sm,
+    padding: theme.spacing.md, borderRadius: theme.radius.sm, backgroundColor: theme.colors.surfaceMuted },
+  deadlineItem: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
+  featuredDeadline: { backgroundColor: 'transparent' },
+  lightText: { color: theme.colors.card },
+  date: { ...theme.typography.body, color: theme.colors.textMutedStrong, fontSize: theme.text.small, lineHeight: 22 },
+  time: { ...theme.typography.label, color: theme.colors.text, fontSize: theme.text.small, lineHeight: 22, fontVariant: ['tabular-nums'] },
+  footer: { gap: theme.spacing.sm, paddingTop: theme.spacing.xs },
 });

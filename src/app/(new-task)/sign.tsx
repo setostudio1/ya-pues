@@ -5,7 +5,6 @@ import SignatureFields from '@/components/task-form/SignatureFields';
 import TaskStepScreen from '@/components/task-form/TaskStepScreen';
 import Button from '@/components/ui/Button';
 import { ROUTES } from '@/constants/routes';
-import { PROOF_LABELS } from '@/constants/tasks';
 import { useSession } from '@/context/SessionContext';
 import { useTaskDraft } from '@/context/TaskDraftContext';
 import { scheduleTaskReminders } from '@/notifications/taskReminders';
@@ -49,7 +48,7 @@ export default function SignScreen() {
 
   return (
     <TaskStepScreen step="Último paso - El compromiso" title="Firma tu compromiso"
-      description={`Me comprometo a ${draft.title || 'completar mi tarea'} antes del ${draft.dueDate} a las ${draft.dueTime}. Evidencia: ${PROOF_LABELS[draft.proofType]}.`}
+      description={`Me comprometo a ${draft.title || 'completar mi tarea'} antes del ${draft.dueDate} a las ${draft.dueTime}.`}
       buttonLabel={saving ? 'Guardando…' : 'Firmar y guardar tarea'} busy={saving} error={error} onContinue={() => void signTask()}>
       <SignatureFields mode={mode} draft={draft} disabled={saving} onChange={updateDraft} />
       {expiredAdvance && <Button label="Guardar solo con el aviso a la hora exacta" variant="secondary"

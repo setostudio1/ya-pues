@@ -1,5 +1,5 @@
 import { colors } from '@/constants/colors';
-import type { Intensity, ProofType } from '@/types/tasks';
+import type { Intensity } from '@/types/tasks';
 
 export const TITLE_LENGTH = { min: 3, max: 120 };
 
@@ -12,10 +12,6 @@ export const INTENSITY_COLORS: Record<Intensity, string> = {
   medium: colors.intensityMedium,
   high: colors.intensityHigh,
 };
-
-export const PROOF_TYPES: readonly ProofType[] = ['photo', 'video', 'timelapse'];
-
-export const PROOF_LABELS: Record<ProofType, string> = { photo: 'Foto', video: 'Video', timelapse: 'Timelapse' };
 
 export const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 

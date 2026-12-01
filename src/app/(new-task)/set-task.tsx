@@ -10,18 +10,18 @@ export default function SetTaskScreen() {
   const { draft, updateDraft } = useTaskDraft();
   const [error, setError] = useState('');
 
-  function continueToProof() {
+  function continueToSign() {
     const title = draft.title.trim();
     if (!isValidTitle(title)) {
       setError(TITLE_ERROR);
       return;
     }
     updateDraft({ title });
-    router.push(ROUTES.setProof);
+    router.push(ROUTES.sign);
   }
 
   return (
-    <SetTask value={draft.title} intensity={draft.intensity} error={error} onContinue={continueToProof}
+    <SetTask value={draft.title} intensity={draft.intensity} error={error} onContinue={continueToSign}
       description={draft.description} onDescriptionChange={(description) => updateDraft({ description })}
       calendar={draft.calendar} onCalendarChange={(calendar) => updateDraft({ calendar })}
       onChange={(title) => { updateDraft({ title }); setError(''); }}

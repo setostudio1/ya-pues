@@ -11,7 +11,6 @@ export const ROUTES = {
   setDate: '/set-date',
   setTime: '/set-time',
   setTask: '/set-task',
-  setProof: '/set-proof',
   sign: '/sign',
   editTask: '/edit-task/[id]',
 
