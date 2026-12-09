@@ -18,6 +18,16 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.3.0] - Pendiente de publicaci?n
+
+### Added
+
+- **Tipo de cambio:** Perfectivo (`MINOR`).
+- **Justificaci?n SemVer:** Se propone MINOR porque el modo oscuro a?ade una capacidad compatible con los flujos y datos existentes; la paleta clara conserva sus 34 valores. Pendiente de aprobaci?n del equipo en el PR.
+- **Issue relacionado:** [#54 - Dark Mode: la app sigue el tema del celular](https://github.com/setostudio1/ya-pues/issues/54).
+- **Detalle:** Paletas con los mismos 34 tokens, tema reactivo con `useColorScheme` en todas las pantallas, navegaci?n, formularios y avisos; barra de estado y arranque adaptables en Android, iOS y web. No requiere un ajuste manual ni dependencias nuevas.
+- **Publicaci?n:** Versi?n preparada en `app.json`, `package.json` y lockfile. Publicar despu?s de la aprobaci?n de otro integrante y la comprobaci?n visual en dispositivo; esta entrada corresponde ?nicamente al issue #54.
+
 ## [1.2.1] - 2026-12-09
 
 ### Fixed
@@ -61,7 +71,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/setostudio1/ya-pues/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/setostudio1/ya-pues/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/setostudio1/ya-pues/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/setostudio1/ya-pues/compare/v1.1.1...v1.1.2

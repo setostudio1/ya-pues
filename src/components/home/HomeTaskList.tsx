@@ -8,7 +8,8 @@ import HomeEmptyFocus from '@/components/home/HomeEmptyFocus';
 import TaskCard from '@/components/home/TaskCard';
 import WeeklyStreak from '@/components/home/WeeklyStreak';
 import { ErrorState, LoadingState } from '@/components/ui/DataState';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { Task, TaskCompletion } from '@/types/tasks';
 import { organizeHomeTasks } from '@/utils/homeTasks';
 import { calculateProgress, getTaskStatus } from '@/utils/tasks';
@@ -32,6 +33,8 @@ type Props = {
 export default function HomeTaskList({
   header, tasks, allTasks, completions, loading, error, saveError, busyId, onRetry, onComplete, onDelete,
 }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const ready = !loading && !error;
   const completedIds = new Set(completions.map((entry) => entry.taskId));
   const completionByTask = new Map(completions.map((entry) => [entry.taskId, entry]));
@@ -89,10 +92,11 @@ export default function HomeTaskList({
 }
 
 function TaskSeparator() {
+  const styles = getStyles(useTheme());
   return <View style={styles.separator} />;
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   list: { flex: 1, width: '100%', maxWidth: theme.layout.maxWidth },
   listContent: { flexGrow: 1, paddingBottom: theme.spacing.xl },
   header: { gap: theme.spacing.lg },
@@ -104,4 +108,4 @@ const styles = StyleSheet.create({
   count: { ...theme.typography.label, color: theme.colors.textMutedStrong, fontSize: theme.text.small },
   pressed: { backgroundColor: theme.colors.surfaceMuted },
   separator: { height: theme.spacing.md },
-});
+}));

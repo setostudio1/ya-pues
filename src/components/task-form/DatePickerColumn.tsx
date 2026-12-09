@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = {
   items: string[];
@@ -14,6 +15,7 @@ type Props = {
 const ITEM_HEIGHT = 64;
 
 export default function DatePickerColumn({ items, initialIndex = 0, value, label = 'Valor', onChange }: Props) {
+  const styles = getStyles(useTheme());
   const clamp = (index: number) => Math.max(0, Math.min(index, items.length - 1));
   const initial = clamp(value === undefined ? initialIndex : items.indexOf(value));
   const [localIndex, setLocalIndex] = useState(initial);
@@ -100,7 +102,7 @@ export default function DatePickerColumn({ items, initialIndex = 0, value, label
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   wrapper: { width: 105, flexShrink: 1, height: ITEM_HEIGHT * 3, position: 'relative' },
   content: { paddingVertical: ITEM_HEIGHT },
   selectedBox: { position: 'absolute', top: ITEM_HEIGHT, left: 0, right: 0, height: ITEM_HEIGHT,
@@ -108,4 +110,4 @@ const styles = StyleSheet.create({
   item: { height: ITEM_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   text: { ...theme.typography.body, fontSize: theme.text.wheel, lineHeight: 42, color: theme.colors.textMuted, fontVariant: ['tabular-nums'] },
   selectedText: { ...theme.typography.title, color: theme.colors.text, fontSize: theme.text.wheelSelected },
-});
+}));

@@ -2,7 +2,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import {
   requestReminderPermission, scheduleSavedTaskReminders, taskReminderAvailability,
 } from '@/notifications/taskReminders';
@@ -15,6 +16,8 @@ type Props = {
 };
 
 export default function NotifyCard({ taskId, onAnswered }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [status, setStatus] = useState<Status>('checking');
 
   useEffect(() => {
@@ -87,7 +90,7 @@ export default function NotifyCard({ taskId, onAnswered }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -106,4 +109,4 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.primary,
   },
   buttonText: { ...theme.typography.label, fontSize: theme.text.small, color: theme.colors.card },
-});
+}));

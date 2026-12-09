@@ -3,7 +3,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import HomeHeader from '@/components/home/HomeHeader';
 import HomeTaskList from '@/components/home/HomeTaskList';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { useSession } from '@/context/SessionContext';
 import { useSignOut } from '@/hooks/useSignOut';
 import { useStoredTasks } from '@/hooks/useStoredTasks';
@@ -12,6 +13,7 @@ import { useTaskReminderSync } from '@/hooks/useTaskReminderSync';
 import { firstName } from '@/utils/auth';
 
 export default function HomeScreen() {
+  const styles = getStyles(useTheme());
   const { user } = useSession();
   const { tasks, allTasks, completions, loading, error, reload } = useStoredTasks();
   const signOut = useSignOut(tasks);
@@ -39,7 +41,7 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.card },
   content: {
     flex: 1,
@@ -47,4 +49,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.xl,
     paddingTop: theme.spacing.xl,
   },
-});
+}));

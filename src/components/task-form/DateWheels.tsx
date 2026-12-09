@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import DatePickerColumn from '@/components/task-form/DatePickerColumn';
 import { MONTHS } from '@/constants/tasks';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { getPickerDate, updatePickerDate } from '@/utils/pickers';
 
 const MAX_YEAR = 9999;
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export default function DateWheels({ value, onChange }: Props) {
+  const styles = getStyles(useTheme());
   const { year, month, day } = getPickerDate(value);
   const currentYear = new Date().getFullYear();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -44,7 +46,7 @@ export default function DateWheels({ value, onChange }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { gap: theme.spacing.lg },
   datePicker: { flexDirection: theme.directions.datePicker, justifyContent: 'center', alignItems: 'center', gap: theme.spacing.xl },
   yearPicker: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: theme.spacing.lg },
@@ -52,4 +54,4 @@ const styles = StyleSheet.create({
   year: { ...theme.typography.body, fontSize: theme.text.small, color: theme.colors.textMutedStrong },
   arrow: { ...theme.typography.body, fontSize: theme.text.title, lineHeight: 36, color: theme.colors.primary },
   disabled: { opacity: 0.3 },
-});
+}));

@@ -5,7 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ReminderArtwork from '@/components/reminders/ReminderArtwork';
 import Button from '@/components/ui/Button';
 import { REMINDERS } from '@/constants/reminders';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { ReminderVariant } from '@/types/reminders';
 
 type Props = {
@@ -24,6 +25,8 @@ type Props = {
 export default function ReminderScreen({
   variant, taskTitle, name, preview, busy, error, onClose, onHome, onSnooze, onContinue,
 }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const text = REMINDERS[variant];
   const isInitial = variant === 'initial';
   const heading = variant === 'personal' && name ? `${name.toUpperCase()}!!!` : text.heading;
@@ -67,7 +70,7 @@ export default function ReminderScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.card },
   toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: '100%',
     maxWidth: theme.layout.maxWidth, alignSelf: 'center', paddingHorizontal: theme.spacing.md },
@@ -88,4 +91,4 @@ const styles = StyleSheet.create({
   continueLabel: { ...theme.typography.label, fontSize: theme.text.small, color: theme.colors.primary,
     textDecorationLine: 'underline' },
   note: { ...theme.typography.body, fontSize: theme.text.caption, color: theme.colors.dangerInk, textAlign: 'center' },
-});
+}));

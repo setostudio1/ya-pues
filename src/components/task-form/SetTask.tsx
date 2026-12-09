@@ -10,7 +10,8 @@ import BackButton from '@/components/ui/BackButton';
 import Button from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/DataState';
 import InputField from '@/components/ui/InputField';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { TaskCalendar } from '@/types/calendar';
 import type { Intensity } from '@/types/tasks';
 
@@ -31,6 +32,7 @@ export default function SetTask({
   value, intensity, description, calendar, onDescriptionChange, onCalendarChange,
   onChange, onIntensityChange, onContinue, error,
 }: Props) {
+  const styles = getStyles(useTheme());
   return (
     <SafeAreaView nativeID="ya-screen" style={styles.screen}>
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
@@ -52,7 +54,7 @@ export default function SetTask({
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
   scrollContent: { flexGrow: 1 },
   container: {
@@ -63,4 +65,4 @@ const styles = StyleSheet.create({
     padding: theme.spacing.xl,
     gap: theme.spacing.lg,
   },
-});
+}));

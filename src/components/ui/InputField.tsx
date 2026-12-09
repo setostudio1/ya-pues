@@ -1,10 +1,13 @@
 import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = TextInputProps & { label: string; error?: string };
 
 export default function InputField({ label, error, style, multiline, accessibilityHint, ...props }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label}</Text>
@@ -21,7 +24,7 @@ export default function InputField({ label, error, style, multiline, accessibili
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { gap: theme.spacing.sm },
   label: { ...theme.typography.label, color: theme.colors.text, fontSize: theme.text.small, lineHeight: 21 },
   input: { ...theme.typography.body, minHeight: 56, borderWidth: theme.border.standard, borderColor: theme.colors.border,
@@ -31,4 +34,4 @@ const styles = StyleSheet.create({
   multiline: { minHeight: 128, textAlignVertical: 'top' },
   invalidInput: { borderColor: theme.colors.dangerInk },
   error: { ...theme.typography.body, color: theme.colors.dangerInk, fontSize: theme.text.small, lineHeight: 20 },
-});
+}));

@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { EmptyState } from '@/components/ui/DataState';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { calculateProgress } from '@/utils/tasks';
 
 type Progress = ReturnType<typeof calculateProgress>;
@@ -11,6 +12,7 @@ function countLabel(count: number, singular: string, plural: string) {
 }
 
 export default function StreakOverview({ progress }: { progress: Progress }) {
+  const styles = getStyles(useTheme());
   return (
     <>
       <Text style={styles.text}>{countLabel(progress.todayCount, 'tarea completada', 'tareas completadas')} hoy</Text>
@@ -41,7 +43,7 @@ export default function StreakOverview({ progress }: { progress: Progress }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   card: { ...theme.surfaces.card, gap: theme.spacing.md },
   heading: { ...theme.typography.heading, color: theme.colors.text, fontSize: theme.text.heading },
   text: { ...theme.typography.body, color: theme.colors.textMutedStrong, fontSize: theme.text.small, lineHeight: 22 },
@@ -53,4 +55,4 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: theme.colors.border },
   activeDay: { backgroundColor: theme.colors.accentSoft, borderColor: theme.colors.accent },
   count: { ...theme.typography.heading, color: theme.colors.text, fontSize: theme.text.subtitle },
-});
+}));

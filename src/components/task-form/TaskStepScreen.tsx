@@ -6,7 +6,8 @@ import BackButton from '@/components/ui/BackButton';
 import Button from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/DataState';
 import Screen from '@/components/ui/Screen';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = {
   step: string;
@@ -24,6 +25,7 @@ type Props = {
 export default function TaskStepScreen({
   step, title, description, caption, buttonLabel = 'Establecer', busy = false, error, onContinue, children, afterCaption,
 }: Props) {
+  const styles = getStyles(useTheme());
   return (
     <Screen>
       <BackButton />
@@ -42,9 +44,9 @@ export default function TaskStepScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   body: { gap: theme.spacing.lg },
   hint: { alignItems: 'center', gap: theme.spacing.xs },
   hintTitle: { ...theme.typography.label, fontSize: theme.text.body, color: theme.colors.text },
   hintText: { ...theme.typography.body, fontSize: theme.text.caption, color: theme.colors.textMutedStrong, textAlign: 'center' },
-});
+}));

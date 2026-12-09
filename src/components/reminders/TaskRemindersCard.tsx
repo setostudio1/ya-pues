@@ -3,7 +3,8 @@ import { useCallback, useState } from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import Button from '@/components/ui/Button';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { useSession } from '@/context/SessionContext';
 import {
   cancelAllTaskReminders, requestReminderPermission, scheduleTestReminder, syncSavedTaskReminders,
@@ -20,6 +21,8 @@ const RESULT_MESSAGES: Record<ReminderResult, string> = {
 };
 
 export default function TaskRemindersCard() {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const { user } = useSession();
   const [isEnabled, setIsEnabled] = useState(true);
   const [message, setMessage] = useState('');
@@ -76,9 +79,9 @@ export default function TaskRemindersCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   card: { ...theme.surfaces.card, gap: theme.spacing.md },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.spacing.md },
   heading: { ...theme.typography.heading, fontSize: theme.text.body, color: theme.colors.text },
   text: { ...theme.typography.body, fontSize: theme.text.small, lineHeight: 21, color: theme.colors.textMutedStrong },
-});
+}));

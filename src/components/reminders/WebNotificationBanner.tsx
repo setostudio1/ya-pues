@@ -5,9 +5,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { WEB_REMINDER_ACCENTS } from '@/constants/reminders';
+import { webReminderAccents } from '@/constants/reminders';
 import { ROUTES } from '@/constants/routes';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { playWebFeedback, unlockWebAudio } from '@/notifications/webFeedback';
 import { restoreWebDailyReminder, subscribeWebNotifications, type WebNotification } from '@/notifications/webReminders';
 
@@ -16,6 +17,8 @@ const VISIBLE_MS = 8000;
 type Shown = { notification: WebNotification; key: number };
 
 export default function WebNotificationBanner() {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const insets = useSafeAreaInsets();
   const [shown, setShown] = useState<Shown | null>(null);
 
@@ -52,7 +55,7 @@ export default function WebNotificationBanner() {
 
   if (!shown) return null;
   const { notification } = shown;
-  const accent = WEB_REMINDER_ACCENTS[notification.kind];
+  const accent = webReminderAccents(theme.colors)[notification.kind];
 
   return (
     <View pointerEvents="box-none" style={[styles.overlay, { top: insets.top + theme.spacing.sm }]}>
@@ -76,7 +79,7 @@ export default function WebNotificationBanner() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   overlay: { position: 'absolute', left: 0, right: 0, zIndex: 1000, alignItems: 'center',
     paddingHorizontal: theme.spacing.md },
   banner: { width: '100%', maxWidth: theme.layout.formMaxWidth, flexDirection: 'row', alignItems: 'center',
@@ -90,4 +93,4 @@ const styles = StyleSheet.create({
   title: { ...theme.typography.label, fontSize: theme.text.small, color: theme.colors.text },
   body: { ...theme.typography.body, fontSize: theme.text.caption, color: theme.colors.textMutedStrong },
   close: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-});
+}));

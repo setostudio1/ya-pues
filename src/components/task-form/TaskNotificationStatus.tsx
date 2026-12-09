@@ -3,7 +3,8 @@ import { useCallback, useState } from 'react';
 import { AppState, StyleSheet, Text, View } from 'react-native';
 
 import Button from '@/components/ui/Button';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import {
   hasExactReminderPermission, requestExactReminderPermission, taskReminderAvailability,
 } from '@/notifications/taskReminders';
@@ -15,6 +16,7 @@ const MESSAGES = {
 };
 
 export default function TaskNotificationStatus() {
+  const styles = getStyles(useTheme());
   const [status, setStatus] = useState<keyof typeof MESSAGES | null>(null);
   const [needsExactPermission, setNeedsExactPermission] = useState(false);
   const [opening, setOpening] = useState(false);
@@ -67,7 +69,7 @@ export default function TaskNotificationStatus() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { gap: theme.spacing.sm },
   text: { ...theme.typography.body, color: theme.colors.textMutedStrong, fontSize: theme.text.small },
-});
+}));

@@ -1,4 +1,4 @@
-export const colors = {
+export const lightColors = {
   background: '#F7F8FF',
   card: '#FFFFFF',
   primary: '#315BFF',
@@ -33,4 +33,43 @@ export const colors = {
   surfaceMuted: '#F0F3FF',
   cardDepth: '#BCC8EC',
   disabled: '#E2E6F2',
+};
+
+export type Colors = { [Token in keyof typeof lightColors]: string };
+
+export const darkColors: Colors = {
+  background: '#101426',
+  card: '#1A2036',
+  primary: '#91ACFF',
+  primaryDark: '#B5C5FF',
+  accent: '#FFCF33',
+  accentDark: '#F0C64E',
+  accentSoft: '#332B17',
+  accentHighlight: '#62521F',
+  primarySoft: '#243354',
+  coral: '#FF91A5',
+  coralSoft: '#3B202B',
+  mint: '#54DFB5',
+  mintSoft: '#173A30',
+  violet: '#BEA5FF',
+  violetDark: '#C9B6FF',
+  violetSoft: '#302543',
+  text: '#F0F2FF',
+  textMuted: '#AFB8D1',
+  textMutedStrong: '#C6CEE4',
+  intensityLow: '#54DFB5',
+  intensityMedium: '#FFCF66',
+  intensityHigh: '#FF91A5',
+  success: '#54DFB5',
+  successInk: '#76E4BC',
+  warning: '#FFCF66',
+  danger: '#FF91A5',
+  dangerInk: '#FF9CB0',
+  border: '#4C5B80',
+  navigationBorder: '#4C5B80',
+  streakRing: '#7897C9',
+  streakRingStrong: '#A9C4F2',
+  surfaceMuted: '#222B44',
+  cardDepth: '#53658F',
+  disabled: '#414C69',
 };

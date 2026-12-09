@@ -5,7 +5,8 @@ import { Platform, StyleSheet, Switch, Text, View } from 'react-native';
 import { selectDeviceCalendars } from '@/calendar/deviceCalendar';
 import Button from '@/components/ui/Button';
 import OptionCard from '@/components/ui/OptionCard';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { TaskCalendar } from '@/types/calendar';
 
 type Props = {
@@ -15,6 +16,8 @@ type Props = {
 };
 
 export default function TaskCalendarPicker({ value, onChange, disabled }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [calendars, setCalendars] = useState<TaskCalendar[]>([]);
   const [choosing, setChoosing] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -87,11 +90,11 @@ export default function TaskCalendarPicker({ value, onChange, disabled }: Props)
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { ...theme.surfaces.card, gap: theme.spacing.md },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.spacing.md },
   label: { ...theme.typography.label, flexShrink: 1, color: theme.colors.text, fontSize: theme.text.body },
   caption: { ...theme.typography.body, color: theme.colors.textMutedStrong, fontSize: theme.text.small },
   choices: { gap: theme.spacing.sm },
   error: { ...theme.typography.body, color: theme.colors.dangerInk, fontSize: theme.text.small },
-});
+}));

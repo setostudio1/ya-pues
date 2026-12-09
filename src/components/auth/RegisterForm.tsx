@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import Button from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/DataState';
 import InputField from '@/components/ui/InputField';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { RegistrationInput } from '@/types/auth';
 import { MIN_PASSWORD_LENGTH } from '@/utils/auth';
 
@@ -18,6 +19,7 @@ type Props = {
 const EMPTY_FORM: RegistrationInput = { name: '', email: '', password: '', confirmPassword: '' };
 
 export default function RegisterForm({ submitting, error, onSubmit, onChange }: Props) {
+  const styles = getStyles(useTheme());
   const [form, setForm] = useState(EMPTY_FORM);
   const isComplete = Object.values(form).every((value) => value.trim() !== '');
 
@@ -47,6 +49,6 @@ export default function RegisterForm({ submitting, error, onSubmit, onChange }: 
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   form: { gap: theme.spacing.lg },
-});
+}));

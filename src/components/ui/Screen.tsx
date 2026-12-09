@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = {
   children: ReactNode;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export default function Screen({ children, hasTabBar = false, centered = false, narrow = false }: Props) {
+  const styles = getStyles(useTheme());
   return (
     <SafeAreaView
       nativeID={hasTabBar ? 'ya-tab-screen' : 'ya-screen'}
@@ -29,7 +31,7 @@ export default function Screen({ children, hasTabBar = false, centered = false, 
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
   content: {
     flexGrow: 1,
@@ -41,4 +43,4 @@ const styles = StyleSheet.create({
   },
   centered: { justifyContent: 'center' },
   narrow: { maxWidth: theme.layout.formMaxWidth },
-});
+}));

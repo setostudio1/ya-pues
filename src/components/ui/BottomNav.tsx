@@ -5,12 +5,15 @@ import { Fragment } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { ROUTES } from '@/constants/routes';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 const HIDDEN_ROUTES = ['task-created'];
 const IS_WEB = Platform.OS === 'web';
 
 export default function BottomNav({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const routes = state.routes.filter((route) => !HIDDEN_ROUTES.includes(route.name));
 
   return (
@@ -33,7 +36,7 @@ export default function BottomNav({ state, descriptors, emitter, navigateToTab, 
                     accessibilityLabel="Crear tarea"
                     style={styles.addButton}
                   >
-                    <Ionicons name="add" size={24} color={theme.colors.primary} />
+                    <Ionicons name="add" size={24} color={theme.scheme === 'dark' ? theme.colors.background : theme.colors.primary} />
                   </Pressable>
                 </Link>
               )}
@@ -60,7 +63,7 @@ export default function BottomNav({ state, descriptors, emitter, navigateToTab, 
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { backgroundColor: theme.colors.card },
   border: { position: 'absolute', top: 0, left: 0, right: 0, borderTopWidth: 1, borderColor: theme.colors.navigationBorder },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', width: '100%', maxWidth: theme.layout.maxWidth, alignSelf: 'center' },
@@ -69,4 +72,4 @@ const styles = StyleSheet.create({
   addButton: { width: 75, height: 75, marginTop: -20, borderRadius: theme.radius.full,
     alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.accent },
   pressed: { opacity: 0.7 },
-});
+}));

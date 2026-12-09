@@ -2,7 +2,8 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { cancelReminder, loadReminder, type Reminder } from '@/notifications/notifications';
 
 function formatTime(reminder: Reminder) {
@@ -10,6 +11,8 @@ function formatTime(reminder: Reminder) {
 }
 
 export default function DailyReminderStatus() {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [reminder, setReminder] = useState<Reminder | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -52,9 +55,9 @@ export default function DailyReminderStatus() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   card: { ...theme.surfaces.card, gap: theme.spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.spacing.md },
   heading: { ...theme.typography.heading, fontSize: theme.text.body, color: theme.colors.text },
   text: { ...theme.typography.body, fontSize: theme.text.small, color: theme.colors.textMutedStrong },
-});
+}));

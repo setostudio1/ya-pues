@@ -3,7 +3,8 @@ import { router, type Href } from 'expo-router';
 import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ROUTES } from '@/constants/routes';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = {
   style?: StyleProp<ViewStyle>;
@@ -11,6 +12,8 @@ type Props = {
 };
 
 export default function BackButton({ style, fallbackHref = ROUTES.home }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   function goBack() {
     if (router.canGoBack()) router.back();
     else router.replace(fallbackHref);
@@ -25,9 +28,9 @@ export default function BackButton({ style, fallbackHref = ROUTES.home }: Props)
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   button: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', minHeight: 44, minWidth: 44,
     gap: theme.spacing.xs, paddingRight: theme.spacing.md, borderRadius: theme.radius.full },
   label: { ...theme.typography.label, color: theme.colors.primary, fontSize: theme.text.small },
   pressed: { opacity: 0.7 },
-});
+}));

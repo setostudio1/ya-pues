@@ -1,4 +1,4 @@
-import { colors } from '@/constants/colors';
+import { darkColors, lightColors as colors } from '@/constants/colors';
 import { WEB_SHELL_ID } from '@/utils/webShell';
 
 // Static splash painted by the server HTML before the JS bundle loads.
@@ -12,6 +12,11 @@ const css = `
 }
 #${WEB_SHELL_ID} h1 { margin: 0; font-size: 40px; font-weight: 700; letter-spacing: 1px; color: ${colors.primary}; }
 #${WEB_SHELL_ID} p { margin: 0; max-width: 320px; font-size: 18px; line-height: 26px; color: ${colors.textMutedStrong}; }
+@media (prefers-color-scheme: dark) {
+  #${WEB_SHELL_ID} { background: ${darkColors.card}; }
+  #${WEB_SHELL_ID} h1 { color: ${darkColors.primary}; }
+  #${WEB_SHELL_ID} p { color: ${darkColors.textMutedStrong}; }
+}
 `;
 
 export default function WebShell() {

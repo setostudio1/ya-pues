@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import BackButton from '@/components/ui/BackButton';
 import Screen from '@/components/ui/Screen';
 import ScreenHeader from '@/components/ui/ScreenHeader';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = {
   title: string;
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export default function RouteScreen({ title, subtitle, description, children, hasTabBar = false }: Props) {
+  const styles = getStyles(useTheme());
   return (
     <Screen hasTabBar={hasTabBar}>
       {!hasTabBar && <BackButton />}
@@ -24,6 +26,6 @@ export default function RouteScreen({ title, subtitle, description, children, ha
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   sections: { flexDirection: theme.directions.screenSections, gap: theme.spacing.lg },
-});
+}));

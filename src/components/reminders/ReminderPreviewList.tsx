@@ -4,9 +4,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import ReminderArtwork from '@/components/reminders/ReminderArtwork';
 import { REMINDER_VARIANTS, REMINDERS } from '@/constants/reminders';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export default function ReminderPreviewList() {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   return (
     <View style={styles.list}>
       <Text accessibilityRole="header" style={styles.title}>Vistas previas</Text>
@@ -32,11 +35,11 @@ export default function ReminderPreviewList() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   list: { gap: theme.spacing.md },
   card: { ...theme.surfaces.card, flexDirection: 'row', alignItems: 'center', gap: theme.spacing.md },
   thumbnail: { width: 72, height: 90 },
   copy: { flex: 1, minWidth: 0, gap: theme.spacing.xs },
   title: { ...theme.typography.heading, fontSize: theme.text.body, color: theme.colors.text },
   description: { ...theme.typography.body, fontSize: theme.text.small, lineHeight: 21, color: theme.colors.textMutedStrong },
-});
+}));

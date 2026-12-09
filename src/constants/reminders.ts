@@ -1,7 +1,7 @@
 import type Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps } from 'react';
 
-import { colors } from '@/constants/colors';
+import type { Colors } from '@/constants/colors';
 import { ROUTES } from '@/constants/routes';
 import type { ReminderRoute, ReminderVariant, WebNotificationKind } from '@/types/reminders';
 
@@ -80,10 +80,10 @@ export const WEB_REMINDER_VIBRATIONS: Record<WebNotificationKind, number[]> = {
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
-export const WEB_REMINDER_ACCENTS: Record<WebNotificationKind, { color: string; icon: IconName }> = {
+export const webReminderAccents = (colors: Colors): Record<WebNotificationKind, { color: string; icon: IconName }> => ({
   daily: { color: colors.primary, icon: 'sunny-outline' },
   initial: { color: colors.primary, icon: 'notifications' },
   unstarted: { color: colors.violet, icon: 'hourglass-outline' },
   urgent: { color: colors.coral, icon: 'alarm-outline' },
   personal: { color: colors.dangerInk, icon: 'flame-outline' },
-};
+});
