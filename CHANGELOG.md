@@ -18,6 +18,16 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.6.0] - Pendiente de publicación
+
+### Added
+
+- **Tipo de cambio:** Perfectivo (`MINOR`).
+- **Justificación SemVer:** Se propone MINOR porque se añade la sección Mis tareas y una navegación equilibrada sin cambiar el formato de las tareas ni el cálculo de la racha. Pendiente de aprobación del equipo en el PR.
+- **Issue relacionado:** [#79 - Nueva sección Mis tareas y reorganización de la barra de navegación](https://github.com/setostudio1/ya-pues/issues/79).
+- **Detalle:** La barra queda ordenada como Inicio, Mis tareas, Crear, Racha y Perfil, con dos pestañas a cada lado y el botón Crear centrado. Mis tareas permite consultar pendientes (incluidas las vencidas sin completar) e historial de completadas y archivadas. Las pendientes conservan sus acciones; las completadas permiten archivar con confirmación y las archivadas quedan para consulta. Inicio mantiene la tarea destacada y la racha semanal y enlaza con Mis tareas.
+- **Publicación:** Versión 1.6.0 preparada en configuración, paquete y lockfile. Esta entrega corresponde únicamente al issue #79 y depende del Perfil del #58; faltan prueba visual, revisión y publicación.
+
 ## [1.5.0] - Pendiente de publicación
 
 ### Added
@@ -91,7 +101,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/setostudio1/ya-pues/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/setostudio1/ya-pues/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/setostudio1/ya-pues/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/setostudio1/ya-pues/compare/v1.2.1...v1.3.0
