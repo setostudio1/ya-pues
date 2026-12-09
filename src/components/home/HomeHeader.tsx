@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import PrivacyPolicyLink from '@/components/ui/PrivacyPolicyLink';
 import { theme } from '@/constants/theme';
 
 type Props = {
@@ -21,11 +22,14 @@ export default function HomeHeader({ name, onSignOut }: Props) {
 
   return (
     <View style={styles.container}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Cerrar sesión" onPress={onSignOut}
-        style={({ pressed }) => [styles.signOut, pressed && styles.pressed]}>
-        <Ionicons name="log-out-outline" size={18} color={theme.colors.textMutedStrong} accessible={false} />
-        <Text style={styles.signOutLabel}>Cerrar sesión</Text>
-      </Pressable>
+      <View style={styles.topRow}>
+        <PrivacyPolicyLink />
+        <Pressable accessibilityRole="button" accessibilityLabel="Cerrar sesión" onPress={onSignOut}
+          style={({ pressed }) => [styles.signOut, pressed && styles.pressed]}>
+          <Ionicons name="log-out-outline" size={18} color={theme.colors.textMutedStrong} accessible={false} />
+          <Text style={styles.signOutLabel}>Cerrar sesión</Text>
+        </Pressable>
+      </View>
       <View style={styles.greetingRow}>
         <View style={styles.greetingCopy}>
           <Text accessibilityRole="header" style={styles.greeting}>{greeting}, {name}</Text>
@@ -40,7 +44,9 @@ export default function HomeHeader({ name, onSignOut }: Props) {
 
 const styles = StyleSheet.create({
   container: { gap: theme.spacing.md },
-  signOut: { alignSelf: 'flex-end', flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm,
+  topRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
+    gap: theme.spacing.sm },
+  signOut: { marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm,
     minWidth: 48, minHeight: 48, paddingHorizontal: theme.spacing.md, borderRadius: theme.radius.full,
     backgroundColor: theme.colors.surfaceMuted },
   signOutLabel: { ...theme.typography.label, color: theme.colors.textMutedStrong, fontSize: theme.text.small },
