@@ -18,6 +18,15 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-09
+
+### Fixed
+
+- **Tipo de cambio:** Correctivo (`PATCH`)
+- **Justificación SemVer:** Se incrementa el dígito PATCH porque se corrige la política de privacidad (`privacidad.html`) añadiendo la etiqueta `<title>` y la declaración del permiso de calendario, además de habilitar su acceso directo desde la aplicación sin romper compatibilidad.
+- **Issue relacionado:** [#57 - Política de privacidad completa y accesible desde la app](https://github.com/setostudio1/ya-pues/issues/57)
+- **Detalle:** Inclusión de `<title>` y declaración de uso de calendario (`expo-calendar`) en `privacidad.html`, y enlace accesible desde la app hacia la política de privacidad.
+
 ## [1.2.0] - 2026-12-09
 
 ### Added
@@ -52,7 +61,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/setostudio1/ya-pues/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/setostudio1/ya-pues/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/setostudio1/ya-pues/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/setostudio1/ya-pues/compare/v1.1.0...v1.1.1
