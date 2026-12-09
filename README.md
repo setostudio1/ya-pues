@@ -17,6 +17,28 @@ En el navegador (`npx expo start --web`) los avisos
 se muestran como un banner dentro de la app, con sonido y vibración si el dispositivo lo permite.
 Si cambiaste de versión o de rama, usa `npx expo start --clear`.
 
+## Recorrido de primera apertura
+
+Antes del acceso aparecen cuatro pasos: tarea, recordatorio, prueba y racha. Todos muestran
+el progreso y permiten **Saltar**. **Empezar**, al final, y **Saltar** guardan la misma
+preferencia local; cerrar sesión no la borra. Login, registro y `start-page` mantienen su flujo.
+
+Para probar el issue [#55](https://github.com/setostudio1/ya-pues/issues/55):
+
+1. Abre una instalación limpia, sin datos anteriores. En web puedes usar un perfil privado nuevo.
+2. Comprueba los cuatro pasos, **Anterior**, **Siguiente**, el progreso y ambos temas del celular.
+3. Toca **Saltar** en cualquiera de ellos. Cierra completamente la app y vuelve a abrirla: el recorrido ya no aparece.
+4. Con otros datos de prueba limpios, recorre los cuatro pasos y toca **Empezar**. Reabre la app: tampoco aparece.
+5. Inicia y cierra sesión: el recorrido continúa omitido. En un celular pequeño y con texto grande,
+   verifica que puedas desplazarte para alcanzar los botones.
+
+`npx expo start --clear` limpia la caché de Metro, pero conserva esta preferencia. El recorrido
+se guarda con AsyncStorage bajo `ya-pues:onboarding-completed:v1`, independiente de la cuenta.
+No solicita permisos ni captura pruebas: explica el compromiso que se firma en el flujo actual.
+
+Pruebas automatizadas: `node --test tests/onboarding.test.cjs` (Node 24). En un entorno que
+restrinja subprocesos, usa `node --test --test-isolation=none tests/onboarding.test.cjs`.
+
 ## Cómo está organizado el código
 
 ```

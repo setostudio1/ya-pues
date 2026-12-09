@@ -7,7 +7,10 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import WebNotificationBanner from '@/components/reminders/WebNotificationBanner';
+import { ErrorState } from '@/components/ui/DataState';
+import Screen from '@/components/ui/Screen';
 import { ROUTES } from '@/constants/routes';
+import { OnboardingProvider, useOnboarding } from '@/context/OnboardingContext';
 import { useTheme } from '@/hooks/useTheme';
 import { SessionProvider, useSession } from '@/context/SessionContext';
 import { TaskDraftProvider } from '@/context/TaskDraftContext';
@@ -29,8 +32,10 @@ export default function RootLayout() {
   return (
     <SessionProvider>
       <TaskDraftProvider>
-        <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
-        <RootNavigator />
+        <OnboardingProvider>
+          <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
+          <RootNavigator />
+        </OnboardingProvider>
       </TaskDraftProvider>
     </SessionProvider>
   );
@@ -38,11 +43,14 @@ export default function RootLayout() {
 
 function RootNavigator() {
   const theme = useTheme();
-  const { user, loading } = useSession();
+  const { user, loading: sessionLoading } = useSession();
+  const { status, retry } = useOnboarding();
+  const loading = sessionLoading || status === 'loading';
+  const onboardingCompleted = status === 'completed';
   const signedIn = user !== null;
 
-  useReminderNavigation(!loading && signedIn);
-  useTaskCalendarSync(!loading ? user?.id : undefined);
+  useReminderNavigation(!loading && onboardingCompleted && signedIn);
+  useTaskCalendarSync(!loading && onboardingCompleted ? user?.id : undefined);
 
   useEffect(() => {
     if (!loading) {
@@ -52,6 +60,9 @@ function RootNavigator() {
   }, [loading]);
 
   if (loading) return null;
+  if (status === 'error') {
+    return <Screen centered narrow><ErrorState message="No pudimos cargar tus preferencias. Vuelve a intentar." onRetry={retry} /></Screen>;
+  }
 
   return (
     <>
@@ -59,29 +70,35 @@ function RootNavigator() {
         headerShown: false,
         contentStyle: { backgroundColor: theme.colors.background },
       }}>
-        <Stack.Protected guard={!signedIn}>
-          <Stack.Screen name="(auth)/start-page" options={{ title: 'Acceso' }} />
-          <Stack.Screen name="(auth)/login" options={{ title: 'Iniciar sesión' }} />
-          <Stack.Screen name="(auth)/register" options={{ title: 'Crear cuenta' }} />
+        <Stack.Protected guard={!onboardingCompleted}>
+          <Stack.Screen name="onboarding" options={{ title: 'Conoce Ya Pues', gestureEnabled: false }} />
         </Stack.Protected>
 
-        <Stack.Protected guard={signedIn} redirectTo={ROUTES.startPage}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="(new-task)/set-date" options={{ title: 'Fecha límite' }} />
-          <Stack.Screen name="(new-task)/set-time" options={{ title: 'Hora límite' }} />
-          <Stack.Screen name="(new-task)/set-task" options={{ title: 'La tarea' }} />
-          <Stack.Screen name="(new-task)/sign" options={{ title: 'El compromiso' }} />
-          <Stack.Screen name="edit-task/[id]" options={{ title: 'Editar tarea' }} />
-          <Stack.Screen name="(reminders)/reminders-preview" options={{ title: 'Recordatorios' }} />
-          <Stack.Screen name="(reminders)/notification-1" options={{ title: 'Recordatorio', presentation: 'fullScreenModal' }} />
-          <Stack.Screen name="(reminders)/notification-2" options={{ title: 'Tarea pospuesta', presentation: 'fullScreenModal' }} />
-          <Stack.Screen name="(reminders)/notification-3" options={{ title: 'Plazo próximo', presentation: 'fullScreenModal' }} />
-          <Stack.Screen name="(reminders)/notification-4" options={{ title: 'Aviso urgente', presentation: 'fullScreenModal' }} />
-        </Stack.Protected>
+        <Stack.Protected guard={onboardingCompleted}>
+          <Stack.Protected guard={!signedIn}>
+            <Stack.Screen name="(auth)/start-page" options={{ title: 'Acceso' }} />
+            <Stack.Screen name="(auth)/login" options={{ title: 'Iniciar sesión' }} />
+            <Stack.Screen name="(auth)/register" options={{ title: 'Crear cuenta' }} />
+          </Stack.Protected>
 
-        <Stack.Screen name="welcome" options={{ title: 'Bienvenida', gestureEnabled: false }} />
+          <Stack.Protected guard={signedIn} redirectTo={ROUTES.startPage}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="(new-task)/set-date" options={{ title: 'Fecha límite' }} />
+            <Stack.Screen name="(new-task)/set-time" options={{ title: 'Hora límite' }} />
+            <Stack.Screen name="(new-task)/set-task" options={{ title: 'La tarea' }} />
+            <Stack.Screen name="(new-task)/sign" options={{ title: 'El compromiso' }} />
+            <Stack.Screen name="edit-task/[id]" options={{ title: 'Editar tarea' }} />
+            <Stack.Screen name="(reminders)/reminders-preview" options={{ title: 'Recordatorios' }} />
+            <Stack.Screen name="(reminders)/notification-1" options={{ title: 'Recordatorio', presentation: 'fullScreenModal' }} />
+            <Stack.Screen name="(reminders)/notification-2" options={{ title: 'Tarea pospuesta', presentation: 'fullScreenModal' }} />
+            <Stack.Screen name="(reminders)/notification-3" options={{ title: 'Plazo próximo', presentation: 'fullScreenModal' }} />
+            <Stack.Screen name="(reminders)/notification-4" options={{ title: 'Aviso urgente', presentation: 'fullScreenModal' }} />
+          </Stack.Protected>
+
+          <Stack.Screen name="welcome" options={{ title: 'Bienvenida', gestureEnabled: false }} />
+        </Stack.Protected>
       </Stack>
-      {Platform.OS === 'web' && signedIn && <WebNotificationBanner />}
+      {Platform.OS === 'web' && onboardingCompleted && signedIn && <WebNotificationBanner />}
     </>
   );
 }
