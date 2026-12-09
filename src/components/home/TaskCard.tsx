@@ -14,11 +14,12 @@ type Props = {
   busy: boolean;
   disabled: boolean;
   featured?: boolean;
+  readOnly?: boolean;
   onComplete: () => void;
   onDelete: () => void;
 };
 
-export default function TaskCard({ task, status, busy, disabled, featured = false, onComplete, onDelete }: Props) {
+export default function TaskCard({ task, status, busy, disabled, featured = false, readOnly = false, onComplete, onDelete }: Props) {
   const theme = useTheme();
   const styles = getStyles(theme);
   const date = task.dueDate.split('-').reverse().join('/');
@@ -50,8 +51,8 @@ export default function TaskCard({ task, status, busy, disabled, featured = fals
         </View>
       </View>
       <View style={styles.footer}>
-        <TaskCardActions taskId={task.id} taskTitle={task.title} status={status} busy={busy} disabled={disabled}
-          featured={blueSurface} onComplete={onComplete} onDelete={onDelete} />
+        {!readOnly && <TaskCardActions taskId={task.id} taskTitle={task.title} status={status} busy={busy} disabled={disabled}
+          featured={blueSurface} onComplete={onComplete} onDelete={onDelete} />}
         {!!task.companions?.length && <CompanionAvatars companions={task.companions} />}
       </View>
     </View>
