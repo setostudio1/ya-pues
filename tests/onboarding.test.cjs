@@ -199,7 +199,7 @@ test('Empezar finaliza el último paso y los cuatro temas están explicados', as
   });
   const { ONBOARDING_STEPS } = load('constants/onboarding');
   assert.equal(ONBOARDING_STEPS.length, 4);
-  assert.equal(ONBOARDING_STEPS.map((step) => step.topic).join(','), 'Tarea,Recordatorio,Prueba,Racha');
+  assert.equal(ONBOARDING_STEPS.map((step) => step.topic).join(','), 'Tarea,Recordatorio,Compromiso,Racha');
   const Tour = load('components/onboarding/OnboardingTour.tsx').default;
   for (let i = 0; i < 3; i++) find(Tour(), (n) => n.props?.label === 'Siguiente').props.onPress();
   assert.equal(completed, false);
