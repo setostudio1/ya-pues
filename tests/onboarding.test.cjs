@@ -207,6 +207,14 @@ test('Empezar finaliza el último paso y los cuatro temas están explicados', as
   await settle();
   assert.equal(completed, true);
   assert.equal(page, 3);
+  // Varios toques antes del siguiente render no deben salir del rango de pasos.
+  page = 0;
+  const next = find(Tour(), (n) => n.props?.label === 'Siguiente').props.onPress;
+  for (let i = 0; i < 8; i++) next();
+  assert.equal(page, 3);
+  const back = find(Tour(), (n) => n.props?.label === 'Anterior').props.onPress;
+  for (let i = 0; i < 8; i++) back();
+  assert.equal(page, 0);
 });
 
 test('el arranque protege las rutas hasta terminar, espera ambas lecturas y habilita la sesión existente', () => {

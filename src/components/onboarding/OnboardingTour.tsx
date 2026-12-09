@@ -62,9 +62,9 @@ export default function OnboardingTour() {
         {!!saveError && <Text accessibilityRole="alert" style={styles.error}>{saveError}</Text>}
         <Button label={saving ? 'Guardando…' : isLast ? 'Empezar' : 'Siguiente'} disabled={saving}
           accessibilityState={{ busy: saving }}
-          onPress={() => { if (isLast) void complete(); else setIndex((value) => value + 1); }} />
+          onPress={() => { if (isLast) void complete(); else setIndex((value) => Math.min(value + 1, ONBOARDING_STEPS.length - 1)); }} />
         {index > 0 && <Button label="Anterior" variant="secondary" disabled={saving}
-          onPress={() => setIndex((value) => value - 1)} />}
+          onPress={() => setIndex((value) => Math.max(value - 1, 0))} />}
       </View>
     </Screen>
   );
