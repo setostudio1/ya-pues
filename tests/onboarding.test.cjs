@@ -153,7 +153,7 @@ test('los cuatro pasos tienen progreso, Anterior y Saltar; Saltar persiste desde
     let page = 0;
     let saving = false;
     const load = createSourceLoader({
-      react: { useState: () => [page, (update) => { page = update(page); }] },
+      react: { createContext: () => ({}), useContext: () => null, useState: () => [page, (update) => { page = update(page); }] },
       'react/jsx-runtime': require('react/jsx-runtime'),
       'react-native': { useColorScheme: () => 'dark', StyleSheet: { create: (styles) => styles }, View: 'View', Text: 'Text', Pressable: 'Pressable' },
       '@expo/vector-icons/Ionicons': { __esModule: true, default: 'Icon' },
@@ -189,7 +189,7 @@ test('Empezar finaliza el último paso y los cuatro temas están explicados', as
   let page = 0;
   let completed = false;
   const load = createSourceLoader({
-    react: { useState: () => [page, (update) => { page = update(page); }] },
+    react: { createContext: () => ({}), useContext: () => null, useState: () => [page, (update) => { page = update(page); }] },
     'react/jsx-runtime': require('react/jsx-runtime'),
     'react-native': { useColorScheme: () => 'light', StyleSheet: { create: (styles) => styles }, View: 'View', Text: 'Text', Pressable: 'Pressable' },
     '@expo/vector-icons/Ionicons': { __esModule: true, default: 'Icon' },
@@ -224,7 +224,7 @@ test('el arranque protege las rutas hasta terminar, espera ambas lecturas y habi
   const Stack = Object.assign(() => null, { Protected: 'Protected', Screen: 'StackScreen' });
   const load = createSourceLoader({
     '@/styles/global.css': {},
-    react: { useEffect: () => {} },
+    react: { createContext: () => ({}), useContext: () => null, useEffect: () => {} },
     'react/jsx-runtime': require('react/jsx-runtime'),
     'react-native': { Platform: { OS: 'web' }, useColorScheme: () => 'light' },
     'expo-router': { Stack, SplashScreen: { preventAutoHideAsync: async () => {}, hide: () => {} } },
@@ -233,6 +233,7 @@ test('el arranque protege las rutas hasta terminar, espera ambas lecturas y habi
     '@/components/reminders/WebNotificationBanner': { __esModule: true, default: 'Banner' },
     '@/components/ui/DataState': { ErrorState: 'ErrorState' },
     '@/components/ui/Screen': { __esModule: true, default: 'Screen' },
+    '@/context/ThemeProvider': { ThemeProvider: 'ThemeProvider', useThemeSettings: () => ({ loading: false }) },
     '@/context/OnboardingContext': { OnboardingProvider: 'Provider', useOnboarding: () => onboarding },
     '@/context/SessionContext': { SessionProvider: 'SessionProvider', useSession: () => session },
     '@/context/TaskDraftContext': { TaskDraftProvider: 'TaskDraftProvider' },

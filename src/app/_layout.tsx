@@ -11,6 +11,7 @@ import { ErrorState } from '@/components/ui/DataState';
 import Screen from '@/components/ui/Screen';
 import { ROUTES } from '@/constants/routes';
 import { OnboardingProvider, useOnboarding } from '@/context/OnboardingContext';
+import { ThemeProvider, useThemeSettings } from '@/context/ThemeProvider';
 import { useTheme } from '@/hooks/useTheme';
 import { SessionProvider, useSession } from '@/context/SessionContext';
 import { TaskDraftProvider } from '@/context/TaskDraftContext';
@@ -23,29 +24,36 @@ void SplashScreen.preventAutoHideAsync();
 export const unstable_settings = { anchor: '(tabs)' };
 
 export default function RootLayout() {
+  return (
+    <ThemeProvider>
+      <SessionProvider>
+        <TaskDraftProvider>
+          <OnboardingProvider>
+            <ThemeSystemUI />
+            <RootNavigator />
+          </OnboardingProvider>
+        </TaskDraftProvider>
+      </SessionProvider>
+    </ThemeProvider>
+  );
+}
+
+function ThemeSystemUI() {
   const theme = useTheme();
 
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(theme.colors.background);
   }, [theme]);
 
-  return (
-    <SessionProvider>
-      <TaskDraftProvider>
-        <OnboardingProvider>
-          <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
-          <RootNavigator />
-        </OnboardingProvider>
-      </TaskDraftProvider>
-    </SessionProvider>
-  );
+  return <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />;
 }
 
 function RootNavigator() {
   const theme = useTheme();
   const { user, loading: sessionLoading } = useSession();
   const { status, retry } = useOnboarding();
-  const loading = sessionLoading || status === 'loading';
+  const { loading: themeLoading } = useThemeSettings();
+  const loading = sessionLoading || themeLoading || status === 'loading';
   const onboardingCompleted = status === 'completed';
   const signedIn = user !== null;
 

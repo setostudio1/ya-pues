@@ -17,6 +17,25 @@ En el navegador (`npx expo start --web`) los avisos
 se muestran como un banner dentro de la app, con sonido y vibración si el dispositivo lo permite.
 Si cambiaste de versión o de rama, usa `npx expo start --clear`.
 
+## Perfil y ajustes
+
+La pestaña **Perfil** reúne la cuenta, el tema, los recordatorios, la política de privacidad
+y la versión de Ya Pues. **Cerrar sesión** está al final de esa pantalla: primero muestra
+una confirmación y permite **Cancelar**. Inicio conserva únicamente el saludo.
+
+Para probar el issue [#58](https://github.com/setostudio1/ya-pues/issues/58), abre Perfil y:
+
+1. Comprueba nombre, correo y versión. Abre la política de privacidad.
+2. Elige **Claro**, **Oscuro** y **Sistema**. Recorre otras pantallas, cierra y abre la app;
+   la elección debe conservarse. Con Sistema, cambia la apariencia del celular.
+3. Activa/desactiva avisos de tareas, guarda una hora de recordatorio diario y luego apágalo.
+   Vuelve a abrir Perfil para comprobar los valores guardados.
+4. Toca **Cerrar sesión** y **Cancelar**: la sesión continúa. Confirma después con
+   **Sí, cerrar sesión**: vuelves al acceso y tus tareas se conservan para el próximo ingreso.
+
+El tema se guarda por instalación en `ya-pues:theme:v1`, sin cambiar la paleta clara.
+Los recordatorios utilizan los mismos controles y preferencias de la pantalla Recordatorios.
+
 ## Recorrido de primera apertura
 
 Antes del acceso aparecen cuatro pasos: tarea, recordatorio, prueba y racha. Todos muestran

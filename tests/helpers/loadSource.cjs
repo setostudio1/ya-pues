@@ -9,7 +9,9 @@ function createSourceLoader(mocks = {}) {
   const root = path.join(path.dirname(require.resolve('../../package.json')), 'src');
   const cache = new Map();
   function load(relative) {
-    const filename = path.join(root, /\.tsx?$/.test(relative) ? relative : `${relative}.ts`);
+    const requested = path.join(root, relative);
+    const filename = /\.tsx?$/.test(relative) ? requested
+      : fs.existsSync(`${requested}.ts`) ? `${requested}.ts` : `${requested}.tsx`;
     if (cache.has(filename)) return cache.get(filename).exports;
     const module = { exports: {} };
     cache.set(filename, module);

@@ -34,6 +34,13 @@ export default function TabLayout() {
         ),
       }} />
       <Tabs.Screen name="task-created" options={{ title: 'Tarea creada' }} />
+      <Tabs.Screen name="profile" options={{
+        title: 'Perfil',
+        tabBarAccessibilityLabel: 'Perfil',
+        tabBarIcon: ({ focused, color, size }) => (
+          <Ionicons name={focused ? 'person-circle' : 'person-circle-outline'} color={iconColor(color, theme.colors.primary)} size={size} />
+        ),
+      }} />
     </Tabs>
   );
 }

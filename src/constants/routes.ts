@@ -1,6 +1,7 @@
 export const ROUTES = {
   home: '/',
   streak: '/streak',
+  profile: '/profile',
   taskCreated: '/task-created',
 
   startPage: '/start-page',
