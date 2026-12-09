@@ -9,12 +9,12 @@ function createSourceLoader(mocks = {}) {
   const root = path.join(path.dirname(require.resolve('../../package.json')), 'src');
   const cache = new Map();
   function load(relative) {
-    const filename = path.join(root, relative.endsWith('.ts') ? relative : `${relative}.ts`);
+    const filename = path.join(root, /\.tsx?$/.test(relative) ? relative : `${relative}.ts`);
     if (cache.has(filename)) return cache.get(filename).exports;
     const module = { exports: {} };
     cache.set(filename, module);
     const { outputText } = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
       fileName: filename,
     });
     const run = vm.compileFunction(outputText, ['require', 'module', 'exports'], { filename });

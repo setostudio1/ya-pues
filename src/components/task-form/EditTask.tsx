@@ -13,7 +13,8 @@ import Button from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/DataState';
 import InputField from '@/components/ui/InputField';
 import Screen from '@/components/ui/Screen';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { AdvanceReminder, Task, TaskUpdate } from '@/types/tasks';
 
 type Props = {
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export default function EditTask({ task, isOverdue, busy, error, onSave }: Props) {
+  const styles = getStyles(useTheme());
   const [title, setTitle] = useState(task.title);
   const [description, setDescription] = useState(task.description ?? '');
   const [calendar, setCalendar] = useState(task.calendar);
@@ -68,7 +70,7 @@ export default function EditTask({ task, isOverdue, busy, error, onSave }: Props
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   section: { gap: theme.spacing.md },
   label: { ...theme.typography.label, color: theme.colors.text, fontSize: theme.text.small },
-});
+}));

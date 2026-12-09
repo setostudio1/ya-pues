@@ -4,7 +4,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import TaskNotificationStatus from '@/components/task-form/TaskNotificationStatus';
 import InputField from '@/components/ui/InputField';
 import OptionCard from '@/components/ui/OptionCard';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { AdvanceReminder } from '@/types/tasks';
 
 const OPTIONS = [
@@ -21,6 +22,7 @@ type Props = {
 };
 
 export default function AdvanceReminderPicker({ value, onChange, disabled }: Props) {
+  const styles = getStyles(useTheme());
   const [days, setDays] = useState(value?.kind === 'days' ? String(value.days) : '');
 
   function changeDays(text: string) {
@@ -48,7 +50,7 @@ export default function AdvanceReminderPicker({ value, onChange, disabled }: Pro
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   section: { gap: theme.spacing.sm },
   label: { ...theme.typography.label, color: theme.colors.text, fontSize: theme.text.small },
-});
+}));

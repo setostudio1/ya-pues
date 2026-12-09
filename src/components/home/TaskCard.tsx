@@ -4,7 +4,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import CompanionAvatars from '@/components/home/CompanionAvatars';
 import TaskCardActions from '@/components/home/TaskCardActions';
 import { INTENSITY_LABELS } from '@/constants/tasks';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { Task, TaskStatus } from '@/types/tasks';
 
 type Props = {
@@ -18,6 +19,8 @@ type Props = {
 };
 
 export default function TaskCard({ task, status, busy, disabled, featured = false, onComplete, onDelete }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const date = task.dueDate.split('-').reverse().join('/');
   const isCompleted = status === 'completed' || status === 'completedLate';
   const isOverdue = status === 'overdue';
@@ -55,7 +58,7 @@ export default function TaskCard({ task, status, busy, disabled, featured = fals
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   card: { backgroundColor: theme.colors.card, borderWidth: 1, borderColor: theme.colors.border,
     padding: theme.spacing.lg, gap: theme.spacing.md, borderRadius: theme.radius.lg },
   featuredCard: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary, borderLeftColor: theme.colors.primary,
@@ -82,4 +85,4 @@ const styles = StyleSheet.create({
   date: { ...theme.typography.body, color: theme.colors.textMutedStrong, fontSize: theme.text.small, lineHeight: 22 },
   time: { ...theme.typography.label, color: theme.colors.text, fontSize: theme.text.small, lineHeight: 22, fontVariant: ['tabular-nums'] },
   footer: { gap: theme.spacing.sm, paddingTop: theme.spacing.xs },
-});
+}));

@@ -5,7 +5,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import Button from '@/components/ui/Button';
 import { ROUTES } from '@/constants/routes';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { TaskStatus } from '@/types/tasks';
 
 type Props = {
@@ -25,6 +26,8 @@ const COMPLETED_LABELS: Partial<Record<TaskStatus, string>> = {
 };
 
 export default function TaskCardActions({ taskId, taskTitle, status, busy, disabled, featured, onComplete, onDelete }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [isConfirming, setIsConfirming] = useState(false);
   const isCompleted = status === 'completed' || status === 'completedLate';
   const removeLabel = isCompleted ? 'Quitar' : 'Eliminar';
@@ -76,7 +79,7 @@ export default function TaskCardActions({ taskId, taskTitle, status, busy, disab
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { gap: theme.spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: theme.spacing.sm },
   actionRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: theme.spacing.sm },
@@ -97,4 +100,4 @@ const styles = StyleSheet.create({
   cancelButton: { backgroundColor: theme.colors.card, borderWidth: 1, borderColor: theme.colors.border },
   confirmText: { ...theme.typography.label, fontSize: theme.text.small, color: theme.colors.card },
   dimmed: { opacity: 0.5 },
-});
+}));

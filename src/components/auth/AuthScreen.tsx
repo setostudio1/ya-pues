@@ -5,7 +5,8 @@ import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import BackButton from '@/components/ui/BackButton';
 import Screen from '@/components/ui/Screen';
 import { ROUTES } from '@/constants/routes';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = {
   title: string;
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export default function AuthScreen({ title, subtitle, showBackButton = false, highlightTitle = false, children }: Props) {
+  const styles = getStyles(useTheme());
   return (
     <Screen centered narrow>
       {showBackButton && <BackButton fallbackHref={ROUTES.startPage} />}
@@ -34,11 +36,11 @@ export default function AuthScreen({ title, subtitle, showBackButton = false, hi
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   hero: { alignItems: 'center', gap: theme.spacing.sm },
   mascot: { width: 120, height: 120, marginBottom: theme.spacing.md },
   title: { ...theme.typography.title, fontSize: theme.text.title, color: theme.colors.text, textAlign: 'center' },
   highlightTitle: { ...theme.typography.display, fontSize: theme.text.display, color: theme.colors.primary },
   subtitle: { ...theme.typography.body, fontSize: theme.text.body, color: theme.colors.textMuted, textAlign: 'center' },
   body: { flexDirection: theme.directions.authButtons, gap: theme.spacing.md },
-});
+}));

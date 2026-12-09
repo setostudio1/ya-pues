@@ -3,7 +3,8 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import Button from '@/components/ui/Button';
 import InputField from '@/components/ui/InputField';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { askNotificationPermission, cancelReminder, scheduleDailyReminder } from '@/notifications/notifications';
 import { scheduleWebDailyReminder } from '@/notifications/webReminders';
 
@@ -13,6 +14,7 @@ function isValidNumber(value: string, max: number) {
 }
 
 export default function DailyReminderForm({ onSaved }: { onSaved: () => void }) {
+  const styles = getStyles(useTheme());
   const [hour, setHour] = useState('20');
   const [minute, setMinute] = useState('00');
   const [message, setMessage] = useState('');
@@ -61,11 +63,11 @@ export default function DailyReminderForm({ onSaved }: { onSaved: () => void }) 
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   card: { ...theme.surfaces.card, gap: theme.spacing.md },
   heading: { ...theme.typography.heading, fontSize: theme.text.body, color: theme.colors.text },
   row: { flexDirection: 'row', gap: theme.spacing.md },
   field: { flex: 1, gap: theme.spacing.xs },
   error: { ...theme.typography.body, fontSize: theme.text.caption, color: theme.colors.dangerInk },
   text: { ...theme.typography.body, fontSize: theme.text.small, color: theme.colors.textMutedStrong },
-});
+}));

@@ -4,11 +4,14 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { CompanionAvatar } from '@/components/home/CompanionAvatars';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { useTaskDraft } from '@/context/TaskDraftContext';
 import { buildTaskInvitationUrl, normalizeCompanionEmail } from '@/utils/invitations';
 
 export default function TaskInvitation({ taskTitle }: { taskTitle: string }) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [error, setError] = useState('');
   const [email, setEmail] = useState('');
   const { draft, updateDraft } = useTaskDraft();
@@ -110,7 +113,7 @@ export default function TaskInvitation({ taskTitle }: { taskTitle: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { backgroundColor: theme.colors.card, borderWidth: 1, borderColor: theme.colors.border,
     borderRadius: theme.radius.md, padding: theme.spacing.lg, gap: theme.spacing.md },
   question: { ...theme.typography.label, fontSize: theme.text.body, lineHeight: 24, color: theme.colors.text },
@@ -140,4 +143,4 @@ const styles = StyleSheet.create({
     color: theme.colors.primary, textDecorationLine: 'underline' },
   pressed: { opacity: 0.65 },
   error: { ...theme.typography.body, fontSize: theme.text.small, lineHeight: 22, color: theme.colors.dangerInk },
-});
+}));

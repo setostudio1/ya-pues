@@ -2,11 +2,13 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { TaskCompanion } from '@/types/tasks';
 import { companionInitials } from '@/utils/companions';
 
 export function CompanionAvatar({ companion, size = 32 }: { companion: TaskCompanion; size?: number }) {
+  const styles = getStyles(useTheme());
   const [failedUri, setFailedUri] = useState<string | null>(null);
   const avatarUri = companion.avatarUri?.trim();
 
@@ -22,6 +24,7 @@ export function CompanionAvatar({ companion, size = 32 }: { companion: TaskCompa
 }
 
 export default function CompanionAvatars({ companions }: { companions: readonly TaskCompanion[] }) {
+  const styles = getStyles(useTheme());
   if (companions.length === 0) return null;
   const visible = companions.slice(0, 2);
   const remaining = companions.slice(2);
@@ -41,7 +44,7 @@ export default function CompanionAvatars({ companions }: { companions: readonly 
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   avatar: { borderRadius: theme.radius.full, borderWidth: 2, borderColor: theme.colors.card,
     backgroundColor: theme.colors.primarySoft, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   initials: { ...theme.typography.label, color: theme.colors.primaryDark },
@@ -49,4 +52,4 @@ const styles = StyleSheet.create({
   overlap: { marginLeft: -8 },
   overflow: { width: 28, height: 28 },
   overflowText: { ...theme.typography.label, color: theme.colors.primaryDark, fontSize: theme.text.tiny },
-});
+}));

@@ -4,9 +4,12 @@ import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export default function RewardCheck() {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const scale = useSharedValue(0);
   const checkStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.get() }],
@@ -24,6 +27,6 @@ export default function RewardCheck() {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => StyleSheet.create({
   check: { alignSelf: 'center' },
-});
+}));

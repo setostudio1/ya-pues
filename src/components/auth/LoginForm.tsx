@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import Button from '@/components/ui/Button';
 import { ErrorState } from '@/components/ui/DataState';
 import InputField from '@/components/ui/InputField';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { LoginFieldErrors, LoginInput } from '@/types/auth';
 import { validateLoginFields } from '@/utils/auth';
 
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export default function LoginForm({ submitting, error, fieldErrors, onSubmit, onChange }: Props) {
+  const styles = getStyles(useTheme());
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [attempted, setAttempted] = useState(false);
@@ -47,6 +49,6 @@ export default function LoginForm({ submitting, error, fieldErrors, onSubmit, on
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   form: { gap: theme.spacing.lg },
-});
+}));

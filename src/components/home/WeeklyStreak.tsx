@@ -2,7 +2,8 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { WEEKDAYS } from '@/constants/tasks';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { today, type calculateProgress } from '@/utils/tasks';
 
 type Props = {
@@ -16,6 +17,7 @@ const FLASH = require('@/assets/images/streak/flash.svg');
 const FLASH_SMALL = require('@/assets/images/streak/flash-small.svg');
 
 export default function WeeklyStreak({ progress, style, compact = false }: Props) {
+  const styles = getStyles(useTheme());
   const now = new Date();
   const currentDate = today(now);
   const monday = new Date(now);
@@ -67,7 +69,7 @@ export default function WeeklyStreak({ progress, style, compact = false }: Props
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   card: { width: '100%', backgroundColor: theme.colors.card,
     borderRadius: theme.radius.xl, boxShadow: theme.effects.streakCard },
   compactCard: { backgroundColor: theme.colors.accentSoft, borderRadius: theme.radius.lg, boxShadow: 'none' },
@@ -98,4 +100,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: theme.spacing.lg, marginTop: theme.spacing.lg },
   summaryFlash: { width: 19.3333, height: 19.3333 },
   summaryText: { ...theme.typography.body, flex: 1, fontSize: theme.text.body, lineHeight: 24, color: theme.colors.text },
-});
+}));

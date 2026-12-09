@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import PrivacyPolicyLink from '@/components/ui/PrivacyPolicyLink';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = {
   name: string;
@@ -18,6 +19,8 @@ function greetingFor(hour: number) {
 }
 
 export default function HomeHeader({ name, onSignOut }: Props) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const [greeting] = useState(() => greetingFor(new Date().getHours()));
 
   return (
@@ -42,7 +45,7 @@ export default function HomeHeader({ name, onSignOut }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { gap: theme.spacing.md },
   topRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
     gap: theme.spacing.sm },
@@ -56,4 +59,4 @@ const styles = StyleSheet.create({
   greeting: { ...theme.typography.title, color: theme.colors.text, fontSize: theme.text.subtitle, lineHeight: 30 },
   question: { ...theme.typography.body, fontSize: theme.text.small, lineHeight: 20, color: theme.colors.textMutedStrong },
   mascot: { width: 88, height: 81 },
-});
+}));

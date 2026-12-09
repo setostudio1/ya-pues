@@ -2,12 +2,13 @@ import '@/styles/global.css';
 
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import WebNotificationBanner from '@/components/reminders/WebNotificationBanner';
 import { ROUTES } from '@/constants/routes';
-import { theme } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { SessionProvider, useSession } from '@/context/SessionContext';
 import { TaskDraftProvider } from '@/context/TaskDraftContext';
 import { useTaskCalendarSync } from '@/hooks/useTaskCalendarSync';
@@ -19,10 +20,16 @@ void SplashScreen.preventAutoHideAsync();
 export const unstable_settings = { anchor: '(tabs)' };
 
 export default function RootLayout() {
+  const theme = useTheme();
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(theme.colors.background);
+  }, [theme]);
+
   return (
     <SessionProvider>
       <TaskDraftProvider>
-        <StatusBar style="dark" />
+        <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
         <RootNavigator />
       </TaskDraftProvider>
     </SessionProvider>
@@ -30,6 +37,7 @@ export default function RootLayout() {
 }
 
 function RootNavigator() {
+  const theme = useTheme();
   const { user, loading } = useSession();
   const signedIn = user !== null;
 

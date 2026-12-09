@@ -3,7 +3,8 @@ import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, type GestureResponderEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 type Props = ComponentProps<typeof Pressable> & {
   label: string;
@@ -19,6 +20,7 @@ export default function Button({
   onPress,
   ...props
 }: Props) {
+  const styles = getStyles(useTheme());
   function handlePress(event: GestureResponderEvent) {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
     onPress?.(event);
@@ -55,7 +57,7 @@ export default function Button({
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   button: {
     minHeight: 48,
     justifyContent: 'center',
@@ -80,4 +82,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: theme.colors.card,
   },
-});
+}));

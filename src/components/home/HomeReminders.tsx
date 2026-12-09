@@ -3,13 +3,16 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ROUTES } from '@/constants/routes';
-import { theme } from '@/constants/theme';
+import { createThemedStyles } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import type { Task } from '@/types/tasks';
 import { taskDueTime } from '@/utils/tasks';
 
 export default function HomeReminders({ tasks, completedIds }: {
   tasks: Task[]; completedIds: ReadonlySet<string>;
 }) {
+  const theme = useTheme();
+  const styles = getStyles(theme);
   const reminders = tasks.filter((task) => !completedIds.has(task.id))
     .sort((a, b) => taskDueTime(a) - taskDueTime(b)).slice(0, 2);
 
@@ -43,7 +46,7 @@ export default function HomeReminders({ tasks, completedIds }: {
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles((theme) => StyleSheet.create({
   section: { gap: theme.spacing.md },
   heading: { gap: theme.spacing.xs },
   title: { ...theme.typography.title, color: theme.colors.text, fontSize: theme.text.heading, lineHeight: 26 },
@@ -59,4 +62,4 @@ const styles = StyleSheet.create({
   deadline: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.xs },
   deadlineText: { ...theme.typography.body, flexShrink: 1, color: theme.colors.textMutedStrong, fontSize: theme.text.caption, lineHeight: 18 },
   pressed: { backgroundColor: theme.colors.surfaceMuted },
-});
+}));
