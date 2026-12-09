@@ -18,6 +18,16 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.4.0] - Pendiente de publicación
+
+### Added
+
+- **Tipo de cambio:** Perfectivo (`MINOR`).
+- **Justificación SemVer:** Se propone MINOR porque se incorpora un recorrido inicial compatible con las cuentas, tareas y flujos existentes. Pendiente de aprobación del equipo en el PR.
+- **Issue relacionado:** [#55 - Onboarding para quien abre la app por primera vez](https://github.com/setostudio1/ya-pues/issues/55).
+- **Detalle:** Cuatro pasos sobre tarea, recordatorio, prueba y racha, con progreso, navegación anterior/siguiente y “Saltar” en todos los pasos. Al saltar o finalizar se guarda una preferencia por instalación; el recorrido no vuelve a aparecer al reabrir la app ni al cerrar sesión. El arranque espera a leer esa preferencia para evitar mostrar una pantalla incorrecta. Se conservan Login, registro y `start-page`, y se reutilizan los temas claro y oscuro.
+- **Publicación:** Versión 1.4.0 preparada en la configuración y el paquete. Pendientes revisión de otra integrante, prueba en dispositivo y publicación; esta entrada corresponde únicamente al issue #55.
+
 ## [1.3.0] - Pendiente de publicaci?n
 
 ### Added
@@ -71,7 +81,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/setostudio1/ya-pues/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/setostudio1/ya-pues/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/setostudio1/ya-pues/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/setostudio1/ya-pues/compare/v1.1.2...v1.2.0

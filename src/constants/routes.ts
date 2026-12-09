@@ -7,6 +7,7 @@ export const ROUTES = {
   login: '/login',
   register: '/register',
   welcome: '/welcome',
+  onboarding: '/onboarding',
 
   setDate: '/set-date',
   setTime: '/set-time',
