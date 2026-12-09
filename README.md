@@ -21,7 +21,7 @@ Si cambiaste de versión o de rama, usa `npx expo start --clear`.
 
 La pestaña **Perfil** reúne la cuenta, el tema, los recordatorios, la política de privacidad
 y la versión de Ya Pues. **Cerrar sesión** está al final de esa pantalla: primero muestra
-una confirmación y permite **Cancelar**. Inicio conserva únicamente el saludo.
+una confirmación y permite **Cancelar**. El encabezado de Inicio conserva el saludo sin controles de sesión.
 
 Para probar el issue [#58](https://github.com/setostudio1/ya-pues/issues/58), abre Perfil y:
 
