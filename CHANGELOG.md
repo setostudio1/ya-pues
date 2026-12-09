@@ -18,15 +18,15 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
-## [1.3.0] - Pendiente de publicaci?n
+## [1.3.0] - Pendiente de publicación
 
 ### Added
 
 - **Tipo de cambio:** Perfectivo (`MINOR`).
-- **Justificaci?n SemVer:** Se propone MINOR porque el modo oscuro a?ade una capacidad compatible con los flujos y datos existentes; la paleta clara conserva sus 34 valores. Pendiente de aprobaci?n del equipo en el PR.
+- **Justificación SemVer:** Se propone MINOR porque el modo oscuro añade una capacidad compatible con los flujos y datos existentes; la paleta clara conserva sus 34 valores. Pendiente de aprobación del equipo en el PR.
 - **Issue relacionado:** [#54 - Dark Mode: la app sigue el tema del celular](https://github.com/setostudio1/ya-pues/issues/54).
-- **Detalle:** Paletas con los mismos 34 tokens, tema reactivo con `useColorScheme` en todas las pantallas, navegaci?n, formularios y avisos; barra de estado y arranque adaptables en Android, iOS y web. No requiere un ajuste manual ni dependencias nuevas.
-- **Publicaci?n:** Versi?n preparada en `app.json`, `package.json` y lockfile. Publicar despu?s de la aprobaci?n de otro integrante y la comprobaci?n visual en dispositivo; esta entrada corresponde ?nicamente al issue #54.
+- **Detalle:** Paletas con los mismos 34 tokens, tema reactivo con `useColorScheme` en todas las pantallas, navegación, formularios y avisos; barra de estado y arranque adaptables en Android, iOS y web. No requiere un ajuste manual ni dependencias nuevas.
+- **Publicación:** Versión preparada en `app.json`, `package.json` y lockfile. Publicar después de la aprobación de otro integrante y la comprobación visual en dispositivo; esta entrada corresponde únicamente al issue #54.
 
 ## [1.2.1] - 2026-12-09
 
