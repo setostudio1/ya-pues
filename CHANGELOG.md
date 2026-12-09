@@ -25,7 +25,7 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Perfectivo (`MINOR`).
 - **Justificación SemVer:** Se propone MINOR porque se incorpora un recorrido inicial compatible con las cuentas, tareas y flujos existentes. Pendiente de aprobación del equipo en el PR.
 - **Issue relacionado:** [#55 - Onboarding para quien abre la app por primera vez](https://github.com/setostudio1/ya-pues/issues/55).
-- **Detalle:** Cuatro pasos sobre tarea, recordatorio, prueba y racha, con progreso, navegación anterior/siguiente y “Saltar” en todos los pasos. Al saltar o finalizar se guarda una preferencia por instalación; el recorrido no vuelve a aparecer al reabrir la app ni al cerrar sesión. El arranque espera a leer esa preferencia para evitar mostrar una pantalla incorrecta. Se conservan Login, registro y `start-page`, y se reutilizan los temas claro y oscuro.
+- **Detalle:** Cuatro pasos sobre tarea, recordatorio, compromiso y racha, con progreso, navegación anterior/siguiente y “Saltar” en todos los pasos. El compromiso explica la firma y el botón Completar de Inicio, sin referencias al antiguo paso `set-proof`. Al saltar o finalizar se guarda una preferencia por instalación; el recorrido no vuelve a aparecer al reabrir la app ni al cerrar sesión. El arranque espera a leer esa preferencia para evitar mostrar una pantalla incorrecta. Se conservan Login, registro y `start-page`, y se reutilizan los temas claro y oscuro.
 - **Publicación:** Versión 1.4.0 preparada en la configuración y el paquete. Pendientes revisión de otra integrante, prueba en dispositivo y publicación; esta entrada corresponde únicamente al issue #55.
 
 ## [1.3.0] - Pendiente de publicaci?n
