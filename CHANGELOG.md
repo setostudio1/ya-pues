@@ -18,6 +18,15 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-09
+
+### Fixed
+
+- **Tipo de cambio:** Correctivo (`PATCH`)
+- **Justificación SemVer:** Se incrementa el dígito PATCH porque se corrige el ícono de navegación de la pestaña Racha sin añadir nueva funcionalidad ni romper compatibilidad.
+- **Issue relacionado:** [#59 - Ícono correcto en la pestaña Racha](https://github.com/setostudio1/ya-pues/issues/59)
+- **Detalle:** Reemplazo del ícono `person` por un ícono de racha y confirmación de la etiqueta accesible `"Racha"` en la barra inferior.
+
 ## [1.1.1] - 2026-12-09
 
 ### Added
@@ -34,6 +43,7 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/setostudio1/ya-pues/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/setostudio1/ya-pues/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/setostudio1/ya-pues/releases/tag/v1.1.0
