@@ -27,7 +27,10 @@ export default function TabLayout() {
       }} />
       <Tabs.Screen name="streak" options={{
         title: 'Racha',
-        tabBarIcon: ({ color, size }) => <Ionicons name="person" color={iconColor(color)} size={size} />,
+        tabBarAccessibilityLabel: 'Racha',
+        tabBarIcon: ({ focused, color, size }) => (
+          <Ionicons name={focused ? 'flame' : 'flame-outline'} color={iconColor(color)} size={size} />
+        ),
       }} />
       <Tabs.Screen name="task-created" options={{ title: 'Tarea creada' }} />
     </Tabs>
