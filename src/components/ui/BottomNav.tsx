@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { Fragment } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ROUTES } from '@/constants/routes';
 import { createThemedStyles } from '@/constants/theme';
@@ -54,6 +54,7 @@ export default function BottomNav({ state, descriptors, emitter, navigateToTab, 
                 style={({ pressed }) => [styles.tab, focused && styles.activeTab, pressed && styles.pressed]}
               >
                 {options.tabBarIcon?.({ focused, color, size: 30 })}
+                <Text accessible={false} style={[styles.label, { color }]}>{options.title ?? route.name}</Text>
               </Pressable>
             </Fragment>
           );
@@ -67,7 +68,9 @@ const getStyles = createThemedStyles((theme) => StyleSheet.create({
   container: { backgroundColor: theme.colors.card },
   border: { position: 'absolute', top: 0, left: 0, right: 0, borderTopWidth: 1, borderColor: theme.colors.navigationBorder },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', width: '100%', maxWidth: theme.layout.maxWidth, alignSelf: 'center' },
-  tab: { minWidth: 72, minHeight: 64, alignItems: 'center', justifyContent: 'center', borderRadius: theme.radius.lg },
+  tab: { flex: 1, minWidth: 64, minHeight: 64, paddingVertical: theme.spacing.sm, gap: theme.spacing.xs,
+    alignItems: 'center', justifyContent: 'center', borderRadius: theme.radius.lg },
+  label: { ...theme.typography.label, fontSize: theme.text.caption, textAlign: 'center' },
   activeTab: { backgroundColor: theme.colors.primarySoft },
   addButton: { width: 75, height: 75, marginTop: -20, borderRadius: theme.radius.full,
     alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.accent },

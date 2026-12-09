@@ -6,6 +6,7 @@ const { createSourceLoader } = require('./helpers/loadSource.cjs');
 function setup() {
   let scheme = 'light';
   const load = createSourceLoader({
+    react: { createContext: () => ({}), useContext: () => null },
     'react-native': {
       useColorScheme: () => scheme,
       StyleSheet: { create: (styles) => styles },

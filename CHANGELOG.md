@@ -18,6 +18,16 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.5.0] - Pendiente de publicación
+
+### Added
+
+- **Tipo de cambio:** Perfectivo (`MINOR`).
+- **Justificación SemVer:** Se propone MINOR porque se añade una pestaña de cuenta y ajustes con elección de tema persistente, compatible con las cuentas y tareas existentes. Pendiente de aprobación del equipo en el PR.
+- **Issue relacionado:** [#58 - Pantalla nueva: Perfil y ajustes](https://github.com/setostudio1/ya-pues/issues/58).
+- **Detalle:** Perfil reúne nombre y correo, tema Sistema/Claro/Oscuro, avisos de tareas, recordatorio diario, política de privacidad y versión de Ya Pues. La elección de tema se restaura al abrir la app y se aplica a pantallas, barra de estado y controles nativos. Cerrar sesión se mueve desde Inicio a Perfil y requiere confirmación con opción de cancelar; la acción se bloquea mientras se procesa y conserva los datos de la cuenta.
+- **Publicación:** Versión 1.5.0 preparada en configuración, paquete y lockfile. Pendientes prueba en dispositivo, aprobación de otra integrante y publicación. Esta entrada corresponde únicamente al issue #58.
+
 ## [1.4.0] - Pendiente de publicación
 
 ### Added
@@ -81,7 +91,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/setostudio1/ya-pues/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/setostudio1/ya-pues/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/setostudio1/ya-pues/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/setostudio1/ya-pues/compare/v1.2.0...v1.2.1

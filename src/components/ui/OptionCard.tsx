@@ -3,12 +3,12 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { createThemedStyles } from '@/constants/theme';
 import { useTheme } from '@/hooks/useTheme';
 
-export default function OptionCard({ label, selected, onPress }: {
-  label: string; selected: boolean; onPress: () => void;
+export default function OptionCard({ label, selected, onPress, disabled = false }: {
+  label: string; selected: boolean; onPress: () => void; disabled?: boolean;
 }) {
   const styles = getStyles(useTheme());
   return (
-    <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected }} aria-checked={selected} onPress={onPress}
+    <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected, disabled }} aria-checked={selected} onPress={onPress} disabled={disabled}
       style={({ pressed }) => [styles.option, selected && styles.selected, pressed && styles.pressed]}>
       <Text style={[styles.label, selected && styles.selectedLabel]}>{label}</Text>
     </Pressable>
