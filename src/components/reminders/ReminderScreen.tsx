@@ -32,11 +32,11 @@ export default function ReminderScreen({
     <SafeAreaView nativeID="ya-reminder-screen" edges={['top', 'left', 'right']} style={styles.screen}>
       <View style={styles.toolbar}>
         <Pressable accessibilityRole="button" accessibilityLabel="Cerrar aviso" onPress={onClose} style={styles.iconButton}>
-          <Ionicons name="close" size={24} color={theme.colors.primary} />
+          <Ionicons name="close" size={24} color={theme.colors.primary} accessible={false} />
         </Pressable>
         {preview && <Text style={styles.preview}>Vista previa</Text>}
         <Pressable accessibilityRole="button" accessibilityLabel="Volver al inicio" onPress={onHome} style={styles.iconButton}>
-          <Ionicons name="home-outline" size={22} color={theme.colors.primary} />
+          <Ionicons name="home-outline" size={22} color={theme.colors.primary} accessible={false} />
         </Pressable>
       </View>
 
@@ -52,8 +52,9 @@ export default function ReminderScreen({
 
         {isInitial ? (
           <View nativeID="ya-reminder-actions" style={styles.actions}>
-            <Button label={busy ? 'Posponiendo…' : 'Posponer'} disabled={busy} onPress={onSnooze} />
-            <Pressable accessibilityRole="button" onPress={onContinue} style={styles.continueButton}>
+            <Button label={busy ? 'Posponiendo…' : 'Posponer'} accessibilityLabel="Posponer aviso"
+              accessibilityState={{ busy }} disabled={busy} onPress={onSnooze} />
+            <Pressable accessibilityRole="button" accessibilityLabel="Continuar con la tarea" onPress={onContinue} style={styles.continueButton}>
               <Text style={styles.continueLabel}>Continuar</Text>
             </Pressable>
             {!!error && <Text accessibilityRole="alert" style={styles.note}>{error}</Text>}
@@ -70,7 +71,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.card },
   toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: '100%',
     maxWidth: theme.layout.maxWidth, alignSelf: 'center', paddingHorizontal: theme.spacing.md },
-  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  iconButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   preview: { ...theme.typography.caption, fontSize: theme.text.caption, color: theme.colors.textMutedStrong },
   content: { flexGrow: 1, width: '100%', maxWidth: theme.layout.formMaxWidth, alignSelf: 'center',
     paddingTop: theme.spacing.xl, gap: theme.spacing.xl },
@@ -83,7 +84,7 @@ const styles = StyleSheet.create({
   taskTitle: { fontWeight: '700', fontStyle: 'italic' },
   actions: { width: '100%', maxWidth: 291, alignSelf: 'center', paddingHorizontal: theme.spacing.xl,
     paddingBottom: theme.spacing.xl, gap: theme.spacing.xs },
-  continueButton: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  continueButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
   continueLabel: { ...theme.typography.label, fontSize: theme.text.small, color: theme.colors.primary,
     textDecorationLine: 'underline' },
   note: { ...theme.typography.body, fontSize: theme.text.caption, color: theme.colors.dangerInk, textAlign: 'center' },
