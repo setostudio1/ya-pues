@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react';
+import { useSession } from '@/context/SessionContext';
 
 import { cancelTaskReminders } from '@/notifications/taskReminders';
 import { deleteTask as deleteStoredTask, recordCompletion } from '@/storage/data';
 
 export function useTaskActions(onChanged: () => Promise<void>) {
+  const { user } = useSession();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [saveError, setSaveError] = useState('');
   const actionLock = useRef(false);
@@ -27,7 +29,7 @@ export function useTaskActions(onChanged: () => Promise<void>) {
   }
 
   function completeTask(taskId: string) {
-    return runAction(taskId, () => recordCompletion(taskId),
+    return runAction(taskId, () => recordCompletion(taskId, user?.id),
       'No pudimos guardar la completación. Tu tarea sigue aquí; vuelve a intentarlo.');
   }
 

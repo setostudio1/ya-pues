@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { publishCalendarSyncStatus } from '@/calendar/syncStatus';
 import { syncSavedCalendars } from '@/calendar/syncTaskCalendars';
+import { syncStreakBadges } from '@/storage/streakBadges';
 import type { StoredTask } from '@/types/calendar';
 import type { Task, TaskCompletion, TaskDraft, TaskUpdate } from '@/types/tasks';
 import { buildTask, createId, TaskValidationError, today } from '@/utils/tasks';
@@ -67,19 +68,25 @@ export function addTask(draft: TaskDraft, ownerId?: string): Promise<Task> {
   });
 }
 
-export function recordCompletion(taskId: string): Promise<void> {
+export function recordCompletion(taskId: string, ownerId?: string): Promise<void> {
   return enqueueWrite(async () => {
     const [tasks, completions] = await Promise.all([loadTasks(), loadCompletions()]);
-    if (!tasks.some((task) => task.id === taskId)) {
+    const task = tasks.find((entry) => entry.id === taskId);
+    if (!task || (ownerId && task.ownerId && task.ownerId !== ownerId)) {
       throw new Error('No se encontró esta tarea.');
     }
-    if (completions.some((entry) => entry.taskId === taskId)) {
-      return;
+    let nextCompletions = completions;
+    if (!completions.some((entry) => entry.taskId === taskId)) {
+      const now = new Date();
+      const completion = { id: createId(), taskId, date: today(now), createdAt: now.toISOString() };
+      nextCompletions = [completion, ...completions];
+      await saveCompletions(nextCompletions);
     }
-
-    const now = new Date();
-    const completion = { id: createId(), taskId, date: today(now), createdAt: now.toISOString() };
-    await saveCompletions([completion, ...completions]);
+    const badgeOwner = ownerId ?? task.ownerId;
+    if (badgeOwner) {
+      // La completación ya está guardada; un fallo de logros se recupera desde Racha.
+      await syncStreakBadges(badgeOwner, tasks, nextCompletions).catch(() => undefined);
+    }
   });
 }
 
