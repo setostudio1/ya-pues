@@ -18,6 +18,16 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.9.0] - Pendiente de publicación
+
+### Added
+
+- **Tipo de cambio:** Perfectivo (`MINOR`).
+- **Justificación SemVer:** Se propone MINOR porque los avisos incorporan personalización por tarea, tiempo restante y momento del recordatorio, de forma compatible con las tareas y horarios existentes. Pendiente de aprobación del equipo en el PR.
+- **Issue relacionado:** [#84 - Notificaciones dinámicas y personalizadas según la tarea](https://github.com/setostudio1/ya-pues/issues/84).
+- **Detalle:** Mensajes con personalidad de YaPues para avisos anticipados, últimos minutos, hora límite y regreso tras posponer. El nombre y el tiempo restante se calculan para la hora programada del aviso en Android, iOS y web. Varias frases por etapa evitan repetir siempre el mismo mensaje, con selección estable por tarea y aviso. Al sincronizar se sustituyen los avisos genéricos pendientes conservando sus horarios; los antiguos avisos que podrían estar pospuestos se respetan hasta su entrega. Crear, editar y volver a posponer usan el contenido nuevo. La prueba de 10 segundos muestra un ejemplo identificado como tal.
+- **Publicación:** Versión 1.9.0 preparada exclusivamente para el issue #84. Pendientes prueba en dispositivo, revisión de otra integrante, decisión de versión y publicación.
+
 ## [1.8.0] - Pendiente de publicación
 
 ### Added
@@ -120,7 +130,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/setostudio1/ya-pues/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/setostudio1/ya-pues/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/setostudio1/ya-pues/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/setostudio1/ya-pues/compare/v1.5.0...v1.6.0
