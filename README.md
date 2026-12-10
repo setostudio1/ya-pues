@@ -17,6 +17,37 @@ En el navegador (`npx expo start --web`) los avisos
 se muestran como un banner dentro de la app, con sonido y vibración si el dispositivo lo permite.
 Si cambiaste de versión o de rama, usa `npx expo start --clear`.
 
+## Notificaciones dinámicas — Issue #84
+
+Los avisos de tareas incluyen el nombre y el tiempo hasta el plazo en su hora programada.
+El tono cambia entre días de anticipación, horas, menos de una hora, últimos 15 minutos,
+hora límite y regreso después de posponer. Cada etapa tiene varias frases con selección
+estable por tarea y aviso. Se usa el mismo contenido en Android, iOS y el banner web.
+
+Los horarios y la cantidad de avisos se conservan: una tarea nueva avisa al vencer y puede
+tener un aviso anticipado de 5 minutos, 10 minutos o varios días. Las tareas anteriores que
+no tienen esa opción conservan sus cuatro avisos. Al abrir Inicio se actualiza el texto de
+los avisos genéricos pendientes. Un antiguo aviso «¿En serio?» podría haber sido pospuesto:
+se deja hasta su entrega para respetar esa pausa; al volver a posponer ya usa el texto nuevo.
+El recordatorio diario sigue siendo una invitación general a revisar las tareas.
+
+Para probar [#84](https://github.com/setostudio1/ya-pues/issues/84) en una instalación Android/iOS:
+
+1. Crea una tarea con plazo a 15 minutos y aviso anticipado de 10 minutos. Deja la app en
+   segundo plano o bloquea el teléfono. El aviso anticipado debe nombrar la tarea e indicar
+   10 minutos hasta el plazo; el de la hora límite debe decir que llegó el momento.
+2. Toca el aviso: abre el recordatorio de esa tarea. Posponlo cuando queden más de 10 minutos:
+   el siguiente aviso debe hablar de retomar e indicar el tiempo restante después de la pausa.
+3. Edita el nombre y el plazo antes de recibir el aviso. Comprueba que usa los datos nuevos
+   y que no aparecen duplicados. Completa o elimina la tarea: sus avisos se cancelan.
+4. Usa «Probar aviso en 10 segundos»: el contenido se identifica como **Prueba / Ejemplo**,
+   sin necesitar una tarea real. Prueba también apagar los avisos y rechazar permisos.
+
+El texto describe el horario programado; el sistema puede retrasar la entrega por ahorro
+de batería o permisos. No es un contador que se actualiza dentro de una notificación entregada.
+La web muestra avisos mientras la página está abierta. La verificación automatizada se ejecuta
+con `node --test --test-isolation=none tests/reminder-messages.test.cjs tests/task-reminders.test.cjs`.
+
 ## Insignias de racha
 
 En **Racha** aparecen tres insignias, a los **3, 7 y 30 días consecutivos** con tareas

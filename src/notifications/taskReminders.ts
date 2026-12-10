@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 import { REMINDER_VARIANTS, REMINDERS, SNOOZE_MINUTES } from '@/constants/reminders';
 import { askNotificationPermission } from '@/notifications/notifications';
+import { taskReminderMessage, type ReminderMoment } from '@/notifications/reminderMessages';
 import {
   cancelWebNotification, cancelWebTaskNotifications, getWebNotificationIds, scheduleWebNotification,
 } from '@/notifications/webReminders';
@@ -73,15 +74,16 @@ function reminderTime(task: Task, variant: ReminderVariant): number | null {
 }
 
 type ReminderData = { route: ReminderRoute; taskId?: string };
+type ReminderMessage = { title: string; body: string };
 
-async function scheduleAt(id: string, time: number, title: string, variant: ReminderVariant, data: ReminderData) {
+async function scheduleAt(id: string, time: number, message: ReminderMessage, variant: ReminderVariant, data: ReminderData) {
   if (isWeb) {
-    scheduleWebNotification(time, { id, kind: variant, title, body: 'Toca para ver tu compromiso.', ...data });
+    scheduleWebNotification(time, { id, kind: variant, ...message, ...data });
     return;
   }
   await Notifications.scheduleNotificationAsync({
     identifier: id,
-    content: { title, body: 'Toca para ver tu compromiso.', data },
+    content: { ...message, data },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(time), channelId: CHANNEL_ID },
   });
 }
@@ -91,36 +93,41 @@ async function cancelById(id: string) {
   else await Notifications.cancelScheduledNotificationAsync(id);
 }
 
-async function pendingReminderIds(): Promise<Set<string>> {
+async function pendingReminders(): Promise<Map<string, string | null | undefined>> {
   if (isWeb) {
-    return getWebNotificationIds();
+    return new Map([...getWebNotificationIds()].map((id) => [id, undefined]));
   }
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-  return new Set(scheduled.map((entry) => entry.identifier));
+  return new Map(scheduled.map((entry) => [entry.identifier, entry.content.body]));
 }
 
-async function scheduleMissingReminders(task: Task, pendingIds: Set<string>) {
+async function scheduleMissingReminders(task: Task, pending: Map<string, string | null | undefined>) {
+  async function schedule(id: string, time: number, variant: ReminderVariant, moment: ReminderMoment) {
+    if (pending.has(id)) {
+      // Older unstarted notices may be snoozed. Their original fire time cannot
+      // be recovered reliably on iOS; keep them rather than move a user's pause.
+      if (pending.get(id) !== 'Toca para ver tu compromiso.' || variant === 'unstarted') return;
+      await cancelById(id);
+    }
+    const message = taskReminderMessage(task, time, moment);
+    await scheduleAt(id, time, message, variant, { route: REMINDERS[variant].route, taskId: task.id });
+    pending.set(id, message.body);
+  }
   if (task.advanceReminder !== undefined) {
     const times = { due: taskDueTime(task), advance: advanceReminderTime(task) };
     for (const notice of TASK_NOTICE_IDS) {
       const id = `${task.id}/${notice}`;
       const time = times[notice];
-      if (time === undefined || !(time > Date.now()) || pendingIds.has(id)) continue;
+      if (time === undefined || !(time > Date.now())) continue;
       const variant = notice === 'due' ? 'personal' : 'initial';
-      const label = notice === 'due' ? 'Hora límite' : 'Aviso anticipado';
-      await scheduleAt(id, time, `${label}: ${task.title}`, variant, {
-        route: REMINDERS[variant].route, taskId: task.id,
-      });
+      await schedule(id, time, variant, notice);
     }
     return;
   }
   for (const variant of REMINDER_VARIANTS) {
     const id = reminderId(task.id, variant);
     const time = reminderTime(task, variant);
-    if (time !== null && !pendingIds.has(id)) {
-      const { route, label } = REMINDERS[variant];
-      await scheduleAt(id, time, `${label}: ${task.title}`, variant, { route, taskId: task.id });
-    }
+    if (time !== null) await schedule(id, time, variant, variant);
   }
 }
 
@@ -128,7 +135,7 @@ export function scheduleTaskReminders(task: Task, { replace = false } = {}): Pro
   return enqueueReminderChange(async () => {
     if (replace) await cancelTaskReminderIds(task.id);
     if ((await taskReminderAvailability()) === 'enabled') {
-      await scheduleMissingReminders(task, await pendingReminderIds());
+      await scheduleMissingReminders(task, await pendingReminders());
     }
   });
 }
@@ -139,7 +146,7 @@ export async function scheduleSavedTaskReminders(taskId: string): Promise<void> 
     const [tasks, completions] = await Promise.all([loadTasks(), loadCompletions()]);
     const task = tasks.find((entry) => entry.id === taskId);
     if (task && !completions.some((entry) => entry.taskId === taskId)) {
-      await scheduleMissingReminders(task, await pendingReminderIds());
+      await scheduleMissingReminders(task, await pendingReminders());
     }
   });
 }
@@ -147,13 +154,13 @@ export async function scheduleSavedTaskReminders(taskId: string): Promise<void> 
 export async function syncTaskReminders(tasks: Task[], completions: TaskCompletion[]): Promise<void> {
   await enqueueReminderChange(async () => {
     if ((await taskReminderAvailability()) !== 'enabled') return;
-    const pendingIds = await pendingReminderIds();
+    const pending = await pendingReminders();
     const visibleIds = new Set(tasks.map((task) => task.id));
     const [savedTasks, savedCompletions] = await Promise.all([loadTasks(), loadCompletions()]);
     const completedIds = new Set([...completions, ...savedCompletions].map((entry) => entry.taskId));
     for (const task of savedTasks) {
       if (visibleIds.has(task.id) && !completedIds.has(task.id)) {
-        await scheduleMissingReminders(task, pendingIds);
+        await scheduleMissingReminders(task, pending);
       }
     }
   });
@@ -207,9 +214,10 @@ export async function snoozeTaskReminder(task: Task): Promise<ReminderResult> {
     return 'denied';
   }
 
-  const { route, label } = REMINDERS.unstarted;
+  const { route } = REMINDERS.unstarted;
   await cancelById(reminderId(task.id, 'initial'));
-  await scheduleAt(reminderId(task.id, 'unstarted'), fireAt, `${label} ${task.title}`, 'unstarted', { route, taskId: task.id });
+  await cancelById(reminderId(task.id, 'unstarted'));
+  await scheduleAt(reminderId(task.id, 'unstarted'), fireAt, taskReminderMessage(task, fireAt, 'snoozed'), 'unstarted', { route, taskId: task.id });
   return 'scheduled';
 }
 
@@ -218,6 +226,12 @@ export async function scheduleTestReminder(): Promise<ReminderResult> {
     return 'denied';
   }
 
-  await scheduleAt(TEST_ID, Date.now() + 10 * 1000, '¡YA PUES! Aviso de prueba', 'initial', { route: REMINDERS.initial.route });
+  const fireAt = Date.now() + 10 * 1000;
+  const due = new Date(fireAt + 10 * MINUTE);
+  const example = { id: TEST_ID, title: 'Tu primera tarea', dueDate: `${due.getFullYear()}-${String(due.getMonth() + 1).padStart(2, '0')}-${String(due.getDate()).padStart(2, '0')}`,
+    dueTime: `${String(due.getHours()).padStart(2, '0')}:${String(due.getMinutes()).padStart(2, '0')}` };
+  const message = taskReminderMessage(example, fireAt, 'advance');
+  await cancelById(TEST_ID);
+  await scheduleAt(TEST_ID, fireAt, { title: `Prueba · ${message.title}`, body: `Ejemplo: ${message.body}` }, 'initial', { route: REMINDERS.initial.route });
   return 'scheduled';
 }
