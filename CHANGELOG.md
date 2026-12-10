@@ -18,6 +18,15 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-09
+
+### Added
+
+- **Tipo de cambio:** Perfectivo (`MINOR`)
+- **Justificación SemVer:** Se incrementa el dígito MINOR porque se incorpora una mejora funcional de accesibilidad visual: la barra de progreso de racha pasa a cumplir el contraste mínimo de 3:1 para componentes gráficos (WCAG 2.1 AA, criterio 1.4.11) en modo claro y oscuro, de forma compatible con versiones anteriores y sin cambiar el cálculo de rachas.
+- **Issue relacionado:** [#61 - Contraste de la barra de progreso de racha](https://github.com/setostudio1/ya-pues/issues/61)
+- **Detalle:** Ajuste de tokens en colors.ts y StreakOverview.tsx para alcanzar un contraste mínimo de 3:1 entre la barra de progreso de racha y su fondo en modo claro y modo oscuro.
+
 ## [1.5.0] - Pendiente de publicación
 
 ### Added
@@ -91,7 +100,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/setostudio1/ya-pues/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/setostudio1/ya-pues/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/setostudio1/ya-pues/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/setostudio1/ya-pues/compare/v1.2.1...v1.3.0

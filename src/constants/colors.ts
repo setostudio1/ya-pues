@@ -30,6 +30,8 @@ export const lightColors = {
   navigationBorder: '#DBE2F7',
   streakRing: '#7D9DD3',
   streakRingStrong: '#486AA4',
+  // Streak progress fill: 3.66:1 against surfaceMuted (WCAG 1.4.11 needs >= 3:1).
+  streakProgress: '#0B8F72',
   surfaceMuted: '#F0F3FF',
   cardDepth: '#BCC8EC',
   disabled: '#E2E6F2',
@@ -69,6 +71,8 @@ export const darkColors: Colors = {
   navigationBorder: '#4C5B80',
   streakRing: '#7897C9',
   streakRingStrong: '#A9C4F2',
+  // Streak progress fill: 8.42:1 against surfaceMuted.
+  streakProgress: '#54DFB5',
   surfaceMuted: '#222B44',
   cardDepth: '#53658F',
   disabled: '#414C69',
