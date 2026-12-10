@@ -26,6 +26,13 @@ export default function TabLayout() {
         title: 'Inicio',
         tabBarIcon: ({ color, size }) => <Ionicons name="home" color={iconColor(color, theme.colors.primary)} size={size} />,
       }} />
+      <Tabs.Screen name="my-tasks" options={{
+        title: 'Mis tareas',
+        tabBarAccessibilityLabel: 'Mis tareas',
+        tabBarIcon: ({ focused, color, size }) => (
+          <Ionicons name={focused ? 'list-circle' : 'list-circle-outline'} color={iconColor(color, theme.colors.primary)} size={size} />
+        ),
+      }} />
       <Tabs.Screen name="streak" options={{
         title: 'Racha',
         tabBarAccessibilityLabel: 'Racha',

@@ -27,12 +27,14 @@ function contrast(a, b) {
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
 
-test('las dos paletas tienen 34 tokens y la paleta clara conserva sus valores', () => {
+test('las dos paletas comparten los tokens actuales y conservan los 34 colores claros originales', () => {
   const { load } = setup();
   const { lightColors, darkColors } = load('constants/colors');
-  assert.equal(Object.keys(lightColors).length, 34);
+  assert.equal(Object.keys(lightColors).length, 35); // #61 añadió streakProgress.
   assert.deepEqual(Object.keys(darkColors).sort(), Object.keys(lightColors).sort());
-  assert.equal(crypto.createHash('sha256').update(JSON.stringify(lightColors)).digest('hex'), 'c4c4ec8a800e0bdfec2ec98c803d5d38778861b209febe55658cc9794f2a0630');
+  const { streakProgress, ...originalLightColors } = lightColors;
+  assert.ok(streakProgress);
+  assert.equal(crypto.createHash('sha256').update(JSON.stringify(originalLightColors)).digest('hex'), 'c4c4ec8a800e0bdfec2ec98c803d5d38778861b209febe55658cc9794f2a0630');
 });
 
 test('los textos oscuros tienen al menos 4.5:1 en las superficies que usan', () => {

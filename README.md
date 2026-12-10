@@ -17,6 +17,24 @@ En el navegador (`npx expo start --web`) los avisos
 se muestran como un banner dentro de la app, con sonido y vibración si el dispositivo lo permite.
 Si cambiaste de versión o de rama, usa `npx expo start --clear`.
 
+## Mis tareas y navegación
+
+La barra inferior se organiza como **Inicio · Mis tareas · Crear · Racha · Perfil**.
+Los dos grupos laterales tienen el mismo ancho y el botón Crear ocupa la columna central.
+
+**Mis tareas** muestra dos vistas: **Pendientes**, ordenadas por plazo e incluidas las vencidas
+sin completar, e **Historial**, con las completadas más recientes primero, incluidas las archivadas.
+Desde Pendientes puedes completar, editar o eliminar con los controles existentes. Las completadas
+permiten archivar con confirmación; las archivadas quedan para consulta. El historial conserva
+los datos y la racha. Inicio mantiene una tarea destacada y la
+racha semanal, y ofrece el acceso **Ver mis tareas**.
+
+Para probar el issue [#79](https://github.com/setostudio1/ya-pues/issues/79), verifica el orden y
+centrado de la barra en un celular pequeño, con texto grande y en ambos temas. Crea tareas con
+distintos plazos; completa una y comprueba que pasa al historial. Una tarea vencida sin completar
+debe seguir en Pendientes. Las completadas archivadas deben continuar en Historial. Comprueba
+también que editar vuelve a la lista y que Racha y Perfil conservan sus pantallas respectivas.
+
 ## Perfil y ajustes
 
 La pestaña **Perfil** reúne la cuenta, el tema, los recordatorios, la política de privacidad

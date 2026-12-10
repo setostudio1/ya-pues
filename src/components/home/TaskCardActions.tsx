@@ -30,7 +30,7 @@ export default function TaskCardActions({ taskId, taskTitle, status, busy, disab
   const styles = getStyles(theme);
   const [isConfirming, setIsConfirming] = useState(false);
   const isCompleted = status === 'completed' || status === 'completedLate';
-  const removeLabel = isCompleted ? 'Quitar' : 'Eliminar';
+  const removeLabel = isCompleted ? 'Archivar' : 'Eliminar';
 
   if (isConfirming) {
     return (
