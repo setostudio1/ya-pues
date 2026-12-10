@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 
 import WeeklyStreak from '@/components/home/WeeklyStreak';
 import StreakHero from '@/components/streak/StreakHero';
+import StreakAchievements from '@/components/streak/StreakAchievements';
 import StreakOverview from '@/components/streak/StreakOverview';
 import Button from '@/components/ui/Button';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/DataState';
@@ -18,6 +19,7 @@ export default function StreakScreen() {
   return (
     <Screen hasTabBar>
       {ready && <StreakHero progress={progress} />}
+      {ready && <StreakAchievements tasks={allTasks} completions={completions} />}
       {ready && <WeeklyStreak progress={progress} />}
       {loading && <LoadingState />}
       {!!error && <ErrorState message={error} onRetry={() => { void reload(); }} />}

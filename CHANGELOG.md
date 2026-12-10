@@ -18,6 +18,16 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
+## [1.8.0] - Pendiente de publicación
+
+### Added
+
+- **Tipo de cambio:** Perfectivo (`MINOR`).
+- **Justificación SemVer:** Se propone MINOR porque se incorporan recompensas de racha compatibles con las cuentas, tareas y completaciones existentes. Pendiente de aprobación del equipo en el PR.
+- **Issue relacionado:** [#60 - Logros de racha](https://github.com/setostudio1/ya-pues/issues/60).
+- **Detalle:** Insignias de 3, 7 y 30 días en Racha, con estados Bloqueada y Ganada. Se reconocen rachas históricas y se guardan los logros por cuenta al completar tareas; abrir Racha recupera hitos anteriores y permite reintentar ante errores. La colección solo añade insignias: interrumpir la racha, archivar tareas o cerrar sesión no las revoca. Se conservan el cálculo de racha actual, el contraste, Perfil y Mis tareas.
+- **Publicación:** Versión 1.8.0 preparada exclusivamente para el issue #60. Pendientes comprobación visual, revisión de otra integrante, decisión de versión y publicación.
+
 ## [1.7.0] - Pendiente de publicación
 
 ### Added
@@ -110,7 +120,8 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Tipo de cambio:** Línea base publicada en Google Play Console (Prueba interna)
 - **Detalle:** Versión inicial registrada en el historial de cambios sobre la cual se aplican las mejoras de la versión final.
 
-[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/setostudio1/ya-pues/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/setostudio1/ya-pues/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/setostudio1/ya-pues/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/setostudio1/ya-pues/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/setostudio1/ya-pues/compare/v1.4.0...v1.5.0

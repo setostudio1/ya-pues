@@ -17,6 +17,25 @@ En el navegador (`npx expo start --web`) los avisos
 se muestran como un banner dentro de la app, con sonido y vibración si el dispositivo lo permite.
 Si cambiaste de versión o de rama, usa `npx expo start --clear`.
 
+## Insignias de racha
+
+En **Racha** aparecen tres insignias, a los **3, 7 y 30 días consecutivos** con tareas
+completadas. Se reconoce la mejor racha histórica, incluidas las tareas archivadas. Cada
+insignia pasa de **Bloqueada** a **Ganada** y se guarda por cuenta; una interrupción de la
+racha o cerrar sesión conserva lo ganado. Varias tareas el mismo día cuentan como un día.
+
+Para probar [#60](https://github.com/setostudio1/ya-pues/issues/60), usa una cuenta de prueba
+con completaciones en tres fechas consecutivas distintas, sin fechas futuras. Abre Racha:
+3 días debe estar Ganada; 7 y 30, Bloqueadas. Reabre la app y comprueba que se conserva.
+Simula después una interrupción: el número de días actual puede volver a cero, pero la
+insignia sigue ganada. Repite con 7 y 30 días y verifica que otra cuenta conserva sus propios
+logros. Estas simulaciones también están cubiertas por las pruebas automatizadas.
+
+La colección se guarda localmente en `ya-pues:streak-badges:v1:<id de cuenta>` y se actualiza
+al completar tareas y al abrir Racha. Un error al guardar insignias conserva la completación;
+la pantalla permite reintentar la sincronización. No hace falta completar tareas nuevas
+para reconocer un hito histórico.
+
 ## Mis tareas y navegación
 
 La barra inferior se organiza como **Inicio · Mis tareas · Crear · Racha · Perfil**.
