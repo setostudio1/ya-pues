@@ -56,7 +56,7 @@ Los recordatorios utilizan los mismos controles y preferencias de la pantalla Re
 
 ## Recorrido de primera apertura
 
-Antes del acceso aparecen cuatro pasos: tarea, recordatorio, prueba y racha. Todos muestran
+Antes del acceso aparecen cuatro pasos: tarea, recordatorio, compromiso y racha. Todos muestran
 el progreso y permiten **Saltar**. **Empezar**, al final, y **Saltar** guardan la misma
 preferencia local; cerrar sesión no la borra. Login, registro y `start-page` mantienen su flujo.
 
@@ -71,7 +71,7 @@ Para probar el issue [#55](https://github.com/setostudio1/ya-pues/issues/55):
 
 `npx expo start --clear` limpia la caché de Metro, pero conserva esta preferencia. El recorrido
 se guarda con AsyncStorage bajo `ya-pues:onboarding-completed:v1`, independiente de la cuenta.
-No solicita permisos ni captura pruebas: explica el compromiso que se firma en el flujo actual.
+El recorrido explica cómo firmar el compromiso y marcar la tarea como completada en Inicio.
 
 Pruebas automatizadas: `node --test tests/onboarding.test.cjs` (Node 24). En un entorno que
 restrinja subprocesos, usa `node --test --test-isolation=none tests/onboarding.test.cjs`.

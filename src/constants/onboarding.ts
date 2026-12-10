@@ -16,12 +16,12 @@ export const ONBOARDING_STEPS = [
     exampleDetail: 'Aviso 10 minutos antes',
   },
   {
-    topic: 'Prueba',
-    icon: 'checkmark-done-outline',
+    topic: 'Compromiso',
+    icon: 'pencil-outline',
     title: 'Haz un compromiso concreto',
-    description: 'Piensa qué prueba demostraría que terminaste: una foto, un video o un timelapse. Firma tu compromiso y marca la tarea como completada al cumplirlo.',
+    description: 'Firma tu compromiso para guardar la tarea. Cuando la termines, toca Completar en Inicio para registrar tu avance.',
     exampleTitle: 'Mi compromiso',
-    exampleDetail: 'Terminar y comprobar el resultado',
+    exampleDetail: 'Firmar y cumplir mi tarea',
   },
   {
     topic: 'Racha',
