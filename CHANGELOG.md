@@ -18,35 +18,35 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 
 ## [Unreleased]
 
-## [1.9.0] - Pendiente de publicación
+## [1.9.0] - 2026-12-09
 
 ### Added
 
 - **Tipo de cambio:** Perfectivo (`MINOR`).
-- **Justificación SemVer:** Se propone MINOR porque los avisos incorporan personalización por tarea, tiempo restante y momento del recordatorio, de forma compatible con las tareas y horarios existentes. Pendiente de aprobación del equipo en el PR.
+- **Justificación SemVer:** Se incrementa el dígito MINOR porque los avisos incorporan personalización por tarea, tiempo restante y momento del recordatorio, de forma compatible con las tareas y horarios existentes.
 - **Issue relacionado:** [#84 - Notificaciones dinámicas y personalizadas según la tarea](https://github.com/setostudio1/ya-pues/issues/84).
 - **Detalle:** Mensajes con personalidad de YaPues para avisos anticipados, últimos minutos, hora límite y regreso tras posponer. El nombre y el tiempo restante se calculan para la hora programada del aviso en Android, iOS y web. Varias frases por etapa evitan repetir siempre el mismo mensaje, con selección estable por tarea y aviso. Al sincronizar se sustituyen los avisos genéricos pendientes conservando sus horarios; los antiguos avisos que podrían estar pospuestos se respetan hasta su entrega. Crear, editar y volver a posponer usan el contenido nuevo. La prueba de 10 segundos muestra un ejemplo identificado como tal.
-- **Publicación:** Versión 1.9.0 preparada exclusivamente para el issue #84. Pendientes prueba en dispositivo, revisión de otra integrante, decisión de versión y publicación.
+- **Publicación:** Fusionado en `main` mediante el PR #85 el 2026-12-09.
 
-## [1.8.0] - Pendiente de publicación
+## [1.8.0] - 2026-12-09
 
 ### Added
 
 - **Tipo de cambio:** Perfectivo (`MINOR`).
-- **Justificación SemVer:** Se propone MINOR porque se incorporan recompensas de racha compatibles con las cuentas, tareas y completaciones existentes. Pendiente de aprobación del equipo en el PR.
+- **Justificación SemVer:** Se incrementa el dígito MINOR porque se incorporan recompensas de racha compatibles con las cuentas, tareas y completaciones existentes.
 - **Issue relacionado:** [#60 - Logros de racha](https://github.com/setostudio1/ya-pues/issues/60).
 - **Detalle:** Insignias de 3, 7 y 30 días en Racha, con estados Bloqueada y Ganada. Se reconocen rachas históricas y se guardan los logros por cuenta al completar tareas; abrir Racha recupera hitos anteriores y permite reintentar ante errores. La colección solo añade insignias: interrumpir la racha, archivar tareas o cerrar sesión no las revoca. Se conservan el cálculo de racha actual, el contraste, Perfil y Mis tareas.
-- **Publicación:** Versión 1.8.0 preparada exclusivamente para el issue #60. Pendientes comprobación visual, revisión de otra integrante, decisión de versión y publicación.
+- **Publicación:** Fusionado en `main` mediante el PR #83 el 2026-12-09.
 
-## [1.7.0] - Pendiente de publicación
+## [1.7.0] - 2026-12-09
 
 ### Added
 
 - **Tipo de cambio:** Perfectivo (`MINOR`).
-- **Justificación SemVer:** Se propone MINOR porque se añade la sección Mis tareas y una navegación equilibrada sin cambiar el formato de las tareas ni el cálculo de la racha. Pendiente de aprobación del equipo en el PR.
+- **Justificación SemVer:** Se incrementa el dígito MINOR porque se añade la sección Mis tareas y una navegación equilibrada sin cambiar el formato de las tareas ni el cálculo de la racha.
 - **Issue relacionado:** [#79 - Nueva sección Mis tareas y reorganización de la barra de navegación](https://github.com/setostudio1/ya-pues/issues/79).
 - **Detalle:** La barra queda ordenada como Inicio, Mis tareas, Crear, Racha y Perfil, con dos pestañas a cada lado y el botón Crear centrado. Mis tareas permite consultar pendientes (incluidas las vencidas sin completar) e historial de completadas y archivadas. Las pendientes conservan sus acciones; las completadas permiten archivar con confirmación y las archivadas quedan para consulta. Inicio mantiene la tarea destacada y la racha semanal y enlaza con Mis tareas.
-- **Publicación:** Versión 1.7.0 preparada en configuración, paquete y lockfile. Esta entrega corresponde únicamente al issue #79 y depende del Perfil del #58; faltan prueba visual, revisión y publicación.
+- **Publicación:** Fusionado en `main` mediante el PR #82 el 2026-12-09.
 
 ## [1.6.0] - 2026-12-09
 
@@ -57,35 +57,35 @@ Este registro comienza en la versión base `1.1.0`, publicada en Google Play Con
 - **Issue relacionado:** [#61 - Contraste de la barra de progreso de racha](https://github.com/setostudio1/ya-pues/issues/61)
 - **Detalle:** Ajuste de tokens en colors.ts y StreakOverview.tsx para alcanzar un contraste mínimo de 3:1 entre la barra de progreso de racha y su fondo en modo claro y modo oscuro.
 
-## [1.5.0] - Pendiente de publicación
+## [1.5.0] - 2026-12-09
 
 ### Added
 
 - **Tipo de cambio:** Perfectivo (`MINOR`).
-- **Justificación SemVer:** Se propone MINOR porque se añade una pestaña de cuenta y ajustes con elección de tema persistente, compatible con las cuentas y tareas existentes. Pendiente de aprobación del equipo en el PR.
+- **Justificación SemVer:** Se incrementa el dígito MINOR porque se añade una pestaña de cuenta y ajustes con elección de tema persistente, compatible con las cuentas y tareas existentes.
 - **Issue relacionado:** [#58 - Pantalla nueva: Perfil y ajustes](https://github.com/setostudio1/ya-pues/issues/58).
 - **Detalle:** Perfil reúne nombre y correo, tema Sistema/Claro/Oscuro, avisos de tareas, recordatorio diario, política de privacidad y versión de Ya Pues. La elección de tema se restaura al abrir la app y se aplica a pantallas, barra de estado y controles nativos. Cerrar sesión se mueve desde Inicio a Perfil y requiere confirmación con opción de cancelar; la acción se bloquea mientras se procesa y conserva los datos de la cuenta.
-- **Publicación:** Versión 1.5.0 preparada en configuración, paquete y lockfile. Pendientes prueba en dispositivo, aprobación de otra integrante y publicación. Esta entrada corresponde únicamente al issue #58.
+- **Publicación:** Fusionado en `main` mediante el PR #78 el 2026-12-09.
 
-## [1.4.0] - Pendiente de publicación
+## [1.4.0] - 2026-12-09
 
 ### Added
 
 - **Tipo de cambio:** Perfectivo (`MINOR`).
-- **Justificación SemVer:** Se propone MINOR porque se incorpora un recorrido inicial compatible con las cuentas, tareas y flujos existentes. Pendiente de aprobación del equipo en el PR.
+- **Justificación SemVer:** Se incrementa el dígito MINOR porque se incorpora un recorrido inicial compatible con las cuentas, tareas y flujos existentes.
 - **Issue relacionado:** [#55 - Onboarding para quien abre la app por primera vez](https://github.com/setostudio1/ya-pues/issues/55).
 - **Detalle:** Cuatro pasos sobre tarea, recordatorio, compromiso y racha, con progreso, navegación anterior/siguiente y “Saltar” en todos los pasos. El compromiso explica la firma y el botón Completar de Inicio, sin referencias al antiguo paso `set-proof`. Al saltar o finalizar se guarda una preferencia por instalación; el recorrido no vuelve a aparecer al reabrir la app ni al cerrar sesión. El arranque espera a leer esa preferencia para evitar mostrar una pantalla incorrecta. Se conservan Login, registro y `start-page`, y se reutilizan los temas claro y oscuro.
-- **Publicación:** Versión 1.4.0 preparada en la configuración y el paquete. Pendientes revisión de otra integrante, prueba en dispositivo y publicación; esta entrada corresponde únicamente al issue #55.
+- **Publicación:** Fusionado en `main` mediante el PR #76 (ajuste de textos en #77) el 2026-12-09.
 
-## [1.3.0] - Pendiente de publicaci?n
+## [1.3.0] - 2026-12-09
 
 ### Added
 
 - **Tipo de cambio:** Perfectivo (`MINOR`).
-- **Justificaci?n SemVer:** Se propone MINOR porque el modo oscuro a?ade una capacidad compatible con los flujos y datos existentes; la paleta clara conserva sus 34 valores. Pendiente de aprobaci?n del equipo en el PR.
+- **Justificación SemVer:** Se incrementa el dígito MINOR porque el modo oscuro añade una capacidad compatible con los flujos y datos existentes; la paleta clara conserva sus 34 valores.
 - **Issue relacionado:** [#54 - Dark Mode: la app sigue el tema del celular](https://github.com/setostudio1/ya-pues/issues/54).
-- **Detalle:** Paletas con los mismos 34 tokens, tema reactivo con `useColorScheme` en todas las pantallas, navegaci?n, formularios y avisos; barra de estado y arranque adaptables en Android, iOS y web. No requiere un ajuste manual ni dependencias nuevas.
-- **Publicaci?n:** Versi?n preparada en `app.json`, `package.json` y lockfile. Publicar despu?s de la aprobaci?n de otro integrante y la comprobaci?n visual en dispositivo; esta entrada corresponde ?nicamente al issue #54.
+- **Detalle:** Paletas con los mismos 34 tokens, tema reactivo con `useColorScheme` en todas las pantallas, navegación, formularios y avisos; barra de estado y arranque adaptables en Android, iOS y web. No requiere un ajuste manual ni dependencias nuevas.
+- **Publicación:** Fusionado en `main` mediante el PR #66 el 2026-12-09.
 
 ## [1.2.1] - 2026-12-09
 
